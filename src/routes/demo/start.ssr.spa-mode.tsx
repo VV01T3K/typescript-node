@@ -11,7 +11,7 @@ function RouteComponent() {
   const [punkSongs, setPunkSongs] = useState<Awaited<ReturnType<typeof getPunkSongs>> | []>([]);
 
   useEffect(() => {
-    getPunkSongs().then(setPunkSongs);
+    void getPunkSongs().then(setPunkSongs);
   }, []);
 
   return (

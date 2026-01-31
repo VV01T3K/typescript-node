@@ -13,11 +13,7 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": [
-        "Anthropic.claude-code",
-        "oxc.oxc-vscode",
-        "TypeScriptTeam.native-preview"
-      ],
+      "extensions": ["Anthropic.claude-code", "oxc.oxc-vscode", "TypeScriptTeam.native-preview"],
       "settings": {
         "eslint.enable": false
       }

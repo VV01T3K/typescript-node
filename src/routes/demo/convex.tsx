@@ -75,7 +75,7 @@ function ConvexTodos() {
               onChange={(e) => setNewTodo(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
-                  handleAddTodo();
+                  void handleAddTodo();
                 }
               }}
               placeholder="What needs to be done?"

@@ -61,7 +61,7 @@ function Home() {
     const newTodos = await addTodo({ data: todo });
     setTodos(newTodos);
     setTodo("");
-    router.invalidate();
+    await router.invalidate();
   }, [todo, router]);
 
   return (
@@ -91,7 +91,7 @@ function Home() {
             onChange={(e) => setTodo(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
-                submitTodo();
+                void submitTodo();
               }
             }}
             placeholder="Enter a new todo..."
