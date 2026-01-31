@@ -13,7 +13,15 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["Anthropic.claude-code", "oxc.oxc-vscode", "TypeScriptTeam.native-preview"],
+      "extensions": [
+        "Anthropic.claude-code",
+        "oxc.oxc-vscode",
+        "TypeScriptTeam.native-preview",
+        "vitest.explorer",
+        "oven.bun-vscode",
+        "bradlc.vscode-tailwindcss",
+        "stivo.tailwind-fold"
+      ],
       "settings": {
         "eslint.enable": false
       }

@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n app,convex -c blue,magenta \"bun --bun vite dev --port 3000 --host\" \"CONVEX_TMPDIR=./.tanstack/tmp npx convex dev\"",
+    "dev": "concurrently -n app,convex -c blue,magenta \"bun dev:app\" \"bun dev:convex\"",
     "dev:app": "bun --bun vite dev --port 3000 --host",
-    "dev:convex": "CONVEX_TMPDIR=./.convex/tmp npx convex dev",
+    "dev:convex": "bunx convex dev",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
