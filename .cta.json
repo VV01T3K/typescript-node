@@ -9,13 +9,5 @@
   "addOnOptions": {},
   "version": 1,
   "framework": "react-cra",
-  "chosenAddOns": [
-    "convex",
-    "form",
-    "table",
-    "tanstack-query",
-    "start",
-    "compiler",
-    "eslint"
-  ]
+  "chosenAddOns": ["convex", "form", "table", "tanstack-query", "start", "compiler", "eslint"]
 }

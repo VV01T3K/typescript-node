@@ -1,23 +1,23 @@
 {
-	"$schema": "https://raw.githubusercontent.com/nicksrandall/oxfmt/main/config.schema.json",
-	"indentStyle": "tab",
-	"quoteStyle": "double",
-	"semicolons": "never",
-	"trailingCommas": "all",
-	"organizeImports": true,
-	"include": [
-		"**/src/**/*",
-		"**/.vscode/**/*",
-		"**/index.html",
-		"**/vite.config.ts",
-		"**/app.config.ts"
-	],
-	"exclude": [
-		"**/node_modules/**",
-		"**/dist/**",
-		"**/.vinxi/**",
-		"**/.output/**",
-		"**/src/routeTree.gen.ts",
-		"**/src/styles.css"
-	]
+  "$schema": "https://raw.githubusercontent.com/nicksrandall/oxfmt/main/config.schema.json",
+  "indentStyle": "tab",
+  "quoteStyle": "double",
+  "semicolons": "never",
+  "trailingCommas": "all",
+  "organizeImports": true,
+  "include": [
+    "**/src/**/*",
+    "**/.vscode/**/*",
+    "**/index.html",
+    "**/vite.config.ts",
+    "**/app.config.ts"
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.vinxi/**",
+    "**/.output/**",
+    "**/src/routeTree.gen.ts",
+    "**/src/styles.css"
+  ]
 }
