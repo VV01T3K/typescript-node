@@ -9,7 +9,8 @@
     "test": "vitest run",
     "lint": "oxlint",
     "format": "oxfmt",
-    "check": "oxfmt --write && oxlint --fix"
+    "typecheck": "tsc --noEmit",
+    "check": "oxfmt --write && oxlint --fix && tsc --noEmit"
   },
   "dependencies": {
     "@convex-dev/react-query": "0.1.0",
