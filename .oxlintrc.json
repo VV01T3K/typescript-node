@@ -2,5 +2,5 @@
   "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "import"],
   "rules": {},
-  "ignorePatterns": ["node_modules", "dist", ".vinxi", ".output", "src/routeTree.gen.ts"]
+  "ignorePatterns": ["node_modules", "dist", ".vinxi", ".output", "**/*.gen.*", "convex/_generated"]
 }

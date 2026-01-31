@@ -17,7 +17,8 @@
     "**/dist/**",
     "**/.vinxi/**",
     "**/.output/**",
-    "**/src/routeTree.gen.ts",
-    "**/src/styles.css"
+    "**/*.gen.*",
+    "**/src/styles.css",
+    "**/convex/_generated/**"
   ]
 }
