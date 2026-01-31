@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/nicksrandall/oxfmt/main/config.schema.json",
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "indentStyle": "tab",
   "quoteStyle": "double",
   "semicolons": "never",
