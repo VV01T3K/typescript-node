@@ -13,7 +13,14 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["Anthropic.claude-code", "oxc.oxc-vscode"]
+      "extensions": [
+        "Anthropic.claude-code",
+        "oxc.oxc-vscode",
+        "TypeScriptTeam.native-preview"
+      ],
+      "settings": {
+        "eslint.enable": false
+      }
     }
   }
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
