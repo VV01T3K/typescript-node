@@ -5,20 +5,5 @@
   "semicolons": "never",
   "trailingCommas": "all",
   "organizeImports": true,
-  "include": [
-    "**/src/**/*",
-    "**/.vscode/**/*",
-    "**/index.html",
-    "**/vite.config.ts",
-    "**/app.config.ts"
-  ],
-  "exclude": [
-    "**/node_modules/**",
-    "**/dist/**",
-    "**/.vinxi/**",
-    "**/.output/**",
-    "**/*.gen.*",
-    "**/src/styles.css",
-    "**/convex/_generated/**"
-  ]
+  "ignorePatterns": ["node_modules", "dist", ".vinxi", ".output", "**/*.gen.*", "convex/_generated"]
 }
