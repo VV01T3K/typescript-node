@@ -6,7 +6,7 @@ Instructions for AI assistants working with this codebase.
 
 ## Project Overview
 
-- **Scaffolded with:** TanStack Create App (see `.cta.json` for original options)
+- **Scaffolded with:** TanStack Create App (file-router mode, add-ons: Convex, TanStack Query, Form, Table, Tailwind)
 - **Runtime:** Bun (always use `bun` commands, not npm/yarn/pnpm)
 - **Framework:** React 19 + TanStack Router (file-based routing)
 - **Backend:** Convex (backend-as-a-service with real-time sync)
