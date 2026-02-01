@@ -6,6 +6,16 @@ import { z } from "zod";
 const zQuery = zCustomQuery(query, NoOp);
 const zMutation = zCustomMutation(mutation, NoOp);
 
+// Helper to require authentication
+async function requireAuth(ctx: { auth: { getUserIdentity: () => Promise<unknown> } }) {
+  const identity = await ctx.auth.getUserIdentity();
+  if (!identity) {
+    throw new Error("Authentication required");
+  }
+  return identity;
+}
+
+// Public query - anyone can view todos
 export const list = zQuery({
   args: {},
   handler: async (ctx) => {
@@ -13,16 +23,20 @@ export const list = zQuery({
   },
 });
 
+// Protected mutation - requires authentication
 export const add = zMutation({
   args: { text: z.string().min(1, "Text is required") },
   handler: async (ctx, { text }) => {
+    await requireAuth(ctx);
     return await ctx.db.insert("todos", { text, completed: false });
   },
 });
 
+// Protected mutation - requires authentication
 export const toggle = zMutation({
   args: { id: zid("todos") },
   handler: async (ctx, { id }) => {
+    await requireAuth(ctx);
     const todo = await ctx.db.get(id);
     if (!todo) {
       throw new Error("Todo not found");
@@ -31,9 +45,11 @@ export const toggle = zMutation({
   },
 });
 
+// Protected mutation - requires authentication
 export const remove = zMutation({
   args: { id: zid("todos") },
   handler: async (ctx, { id }) => {
+    await requireAuth(ctx);
     return await ctx.db.delete(id);
   },
 });

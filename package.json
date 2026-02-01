@@ -15,6 +15,7 @@
     "check": "bun format && bun lint && bun typecheck"
   },
   "dependencies": {
+    "@convex-dev/better-auth": "^0.10.10",
     "@convex-dev/react-query": "0.1.0",
     "@faker-js/faker": "^10.2.0",
     "@hono/zod-validator": "^0.7.6",
@@ -30,6 +31,7 @@
     "@tanstack/react-start": "^1.157.18",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/router-plugin": "^1.157.18",
+    "better-auth": "1.4.9",
     "convex": "^1.31.7",
     "convex-helpers": "^0.1.111",
     "hono": "^4.11.7",
