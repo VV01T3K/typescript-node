@@ -11,19 +11,16 @@ export type Person = {
   subRows?: Person[];
 };
 
-const range = (len: number) => {
-  const arr: number[] = [];
-  for (let i = 0; i < len; i++) {
-    arr.push(i);
-  }
-  return arr;
-};
+const range = (len: number) => Array.from({ length: len }, (_, i) => i);
 
 const newPerson = (num: number): Person => {
+  const firstName = faker.person.firstName();
+  const lastName = faker.person.lastName();
+
   return {
-    id: num,
-    firstName: faker.person.firstName(),
-    lastName: faker.person.lastName(),
+    id: Number(Bun.hash(`${firstName}-${lastName}-${num}`)),
+    firstName,
+    lastName,
     age: faker.number.int(40),
     visits: faker.number.int(1000),
     progress: faker.number.int(100),
@@ -43,4 +40,27 @@ export function makeData(...lens: number[]) {
   };
 
   return makeDataLevel();
+}
+
+// Cached version using Bun.file for faster reloads
+export async function makeDataCached(...lens: number[]) {
+  const cacheKey = lens.join("-");
+  const cacheFile = Bun.file(`./cache/table-data-${cacheKey}.json`);
+
+  try {
+    if (await cacheFile.exists()) {
+      return (await cacheFile.json()) as Person[];
+    }
+  } catch {
+    // Cache file doesn't exist or is invalid, regenerate
+  }
+
+  const data = makeData(...lens);
+
+  // Write to cache (fire and forget)
+  Bun.write(cacheFile, JSON.stringify(data)).catch(() => {
+    // Ignore cache write errors
+  });
+
+  return data;
 }
