@@ -13,12 +13,23 @@ export type Person = {
 
 const range = (len: number) => Array.from({ length: len }, (_, i) => i);
 
+// Simple hash function for browser compatibility
+const simpleHash = (str: string): number => {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = (hash << 5) - hash + char;
+    hash = hash & hash; // Convert to 32-bit integer
+  }
+  return Math.abs(hash);
+};
+
 const newPerson = (num: number): Person => {
   const firstName = faker.person.firstName();
   const lastName = faker.person.lastName();
 
   return {
-    id: Number(Bun.hash(`${firstName}-${lastName}-${num}`)),
+    id: simpleHash(`${firstName}-${lastName}-${num}`),
     firstName,
     lastName,
     age: faker.number.int(40),
@@ -42,25 +53,18 @@ export function makeData(...lens: number[]) {
   return makeDataLevel();
 }
 
-// Cached version using Bun.file for faster reloads
-export async function makeDataCached(...lens: number[]) {
-  const cacheKey = lens.join("-");
-  const cacheFile = Bun.file(`./cache/table-data-${cacheKey}.json`);
+// In-memory cache for browser compatibility
+const dataCache = new Map<string, Person[]>();
 
-  try {
-    if (await cacheFile.exists()) {
-      return (await cacheFile.json()) as Person[];
-    }
-  } catch {
-    // Cache file doesn't exist or is invalid, regenerate
+export function makeDataCached(...lens: number[]): Person[] {
+  const cacheKey = lens.join("-");
+
+  if (dataCache.has(cacheKey)) {
+    return dataCache.get(cacheKey)!;
   }
 
   const data = makeData(...lens);
-
-  // Write to cache (fire and forget)
-  Bun.write(cacheFile, JSON.stringify(data)).catch(() => {
-    // Ignore cache write errors
-  });
+  dataCache.set(cacheKey, data);
 
   return data;
 }
