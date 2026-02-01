@@ -25,7 +25,9 @@
         "stivo.tailwind-fold",
         "Graphite.gti-vscode",
         "bierner.markdown-mermaid",
-        "yzhang.markdown-all-in-one"
+        "yzhang.markdown-all-in-one",
+        "CodeRabbit.coderabbit-vscode",
+        "snyk-security.snyk-vulnerability-scanner"
       ],
       "settings": {
         "eslint.enable": false
