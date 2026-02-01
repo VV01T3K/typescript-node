@@ -1,7 +1,13 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { convexQueryClient } from "../convex-query-client";
+import { ConvexQueryClient } from "@convex-dev/react-query";
+
+const CONVEX_URL = (import.meta as any).env.VITE_CONVEX_URL;
 
 export function getContext() {
+  // Create a new ConvexQueryClient instance for each request context
+  // to avoid "already subscribed!" errors in SSR
+  const convexQueryClient = new ConvexQueryClient(CONVEX_URL);
+  
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
