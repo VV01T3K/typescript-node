@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as http from "../http.js";
+import type * as schemas_index from "../schemas/index.js";
 import type * as todos from "../todos.js";
 
 import type {
@@ -17,6 +19,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  http: typeof http;
+  "schemas/index": typeof schemas_index;
   todos: typeof todos;
 }>;
 

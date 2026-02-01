@@ -1,14 +1,8 @@
 import { defineSchema, defineTable } from "convex/server";
-import { v } from "convex/values";
+import { zodToConvex } from "convex-helpers/server/zod4";
+import { todoSchema, productSchema } from "./schemas";
 
 export default defineSchema({
-  products: defineTable({
-    title: v.string(),
-    imageId: v.string(),
-    price: v.number(),
-  }),
-  todos: defineTable({
-    text: v.string(),
-    completed: v.boolean(),
-  }),
+  products: defineTable(zodToConvex(productSchema)),
+  todos: defineTable(zodToConvex(todoSchema)),
 });
