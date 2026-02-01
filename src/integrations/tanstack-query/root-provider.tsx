@@ -1,7 +1,18 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { convexQueryClient } from "../convex-query-client";
 
 export function getContext() {
-  const queryClient = new QueryClient();
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        queryFn: convexQueryClient.queryFn(),
+        queryKeyHashFn: convexQueryClient.hashFn(),
+      },
+    },
+  });
+
+  convexQueryClient.connect(queryClient);
+
   return {
     queryClient,
   };
