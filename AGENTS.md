@@ -158,35 +158,35 @@ const { isAuthenticated, isLoading } = useConvexAuth();
 **Sign in/out with Result pattern (recommended):**
 
 ```typescript
-import { signInWithEmail, signUpWithEmail, signOut } from "@/lib/auth-client"
+import { signInWithEmail, signUpWithEmail, signOut } from "@/lib/auth-client";
 
 // Sign in - returns Result<AuthUser, AuthErrorType>
-const result = await signInWithEmail(email, password)
+const result = await signInWithEmail(email, password);
 result.match(
   (user) => navigate({ to: "/" }),
   (error) => setError(error.message),
-)
+);
 
 // Sign up - returns Result<AuthUser, AuthErrorType>
-const result = await signUpWithEmail(email, password, name)
+const result = await signUpWithEmail(email, password, name);
 result.match(
   (user) => navigate({ to: "/" }),
   (error) => setError(error.message),
-)
+);
 
 // Sign out
-await signOut()
+await signOut();
 ```
 
 **Direct auth client (legacy pattern):**
 
 ```typescript
-import { authClient } from "@/lib/auth-client"
+import { authClient } from "@/lib/auth-client";
 
 // Requires manual try/catch + result.error handling
-const result = await authClient.signIn.email({ email, password })
+const result = await authClient.signIn.email({ email, password });
 if (result.error) {
-  setError(result.error.message)
+  setError(result.error.message);
 }
 ```
 
@@ -224,6 +224,18 @@ export const myMutation = mutation({
 
 - `VITE_SITE_URL` - Same as SITE_URL
 
+### Known Issues
+
+**"Client disconnected" error in Convex dashboard:**
+
+When using Better Auth with Convex, you may see intermittent 500 errors with "Client disconnected" in the Convex dashboard logs during login/signup. This is a **cosmetic issue** - authentication works correctly.
+
+**Cause:** The `crossDomain` plugin (required for cross-origin auth between `localhost` and `.convex.site`) triggers a session refetch after sign-in. This request can race with navigation, causing the browser to abort the fetch before the response arrives. Convex logs this as a 500 error.
+
+**Status:** Known issue tracked at [get-convex/better-auth#156](https://github.com/get-convex/better-auth/issues/156). The `crossDomain` plugin is required for auth to work - removing it eliminates the error but breaks authentication.
+
+**Impact:** None on functionality. The error is logged but auth works correctly.
+
 ## Error Handling (neverthrow)
 
 This project uses `neverthrow` for type-safe error handling. The key principle: **Convex functions throw typed errors** (framework requirement), while **client-side code uses Result types**.
@@ -232,35 +244,39 @@ This project uses `neverthrow` for type-safe error handling. The key principle: 
 
 Defined in `convex/schemas/errors.ts`:
 
-| Factory                         | Code                       | HTTP Status |
-| ------------------------------- | -------------------------- | ----------- |
-| `AuthError.required()`          | `AUTH_REQUIRED`            | 401         |
-| `AuthError.invalidCredentials()`| `AUTH_INVALID_CREDENTIALS` | 401         |
-| `AuthError.emailInUse()`        | `AUTH_EMAIL_IN_USE`        | 409         |
-| `NotFoundError(entity)`         | `NOT_FOUND`                | 404         |
-| `ValidationError(msg, details)` | `VALIDATION_ERROR`         | 400         |
-| `ForbiddenError(msg)`           | `FORBIDDEN`                | 403         |
+| Factory                          | Code                       | HTTP Status |
+| -------------------------------- | -------------------------- | ----------- |
+| `AuthError.required()`           | `AUTH_REQUIRED`            | 401         |
+| `AuthError.invalidCredentials()` | `AUTH_INVALID_CREDENTIALS` | 401         |
+| `AuthError.emailInUse()`         | `AUTH_EMAIL_IN_USE`        | 409         |
+| `NotFoundError(entity)`          | `NOT_FOUND`                | 404         |
+| `ValidationError(msg, details)`  | `VALIDATION_ERROR`         | 400         |
+| `ForbiddenError(msg)`            | `FORBIDDEN`                | 403         |
 
 ### Client-Side Auth (Result pattern)
 
 ```typescript
-import { signInWithEmail } from "@/lib/auth-client"
+import { signInWithEmail } from "@/lib/auth-client";
 
-const result = await signInWithEmail(email, password)
+const result = await signInWithEmail(email, password);
 result.match(
-  (user) => { /* success: user.id, user.email, user.name */ },
-  (error) => { /* error: error.code, error.message */ },
-)
+  (user) => {
+    /* success: user.id, user.email, user.name */
+  },
+  (error) => {
+    /* error: error.code, error.message */
+  },
+);
 ```
 
 ### Convex Functions (Throw typed errors)
 
 ```typescript
-import { AuthError, NotFoundError } from "./schemas/errors"
+import { AuthError, NotFoundError } from "./schemas/errors";
 
 // In handlers:
-if (!identity) throw AuthError.required()
-if (!todo) throw NotFoundError("Todo")
+if (!identity) throw AuthError.required();
+if (!todo) throw NotFoundError("Todo");
 ```
 
 ### Form Validation (Composable validators)
