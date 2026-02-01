@@ -12,7 +12,7 @@
     "lint": "oxlint --type-aware",
     "format": "oxfmt",
     "typecheck": "tsgo --noEmit",
-    "check": "oxfmt --write && oxlint --type-aware --fix"
+    "check": "bun format && bun lint && bun typecheck"
   },
   "dependencies": {
     "@convex-dev/react-query": "0.1.0",
