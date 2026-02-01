@@ -19,11 +19,12 @@ Reference for designing and working with Convex schemas and backend functions.
 ```
 /convex
   /schemas/index.ts  - Shared Zod schemas (single source of truth)
+  /schemas/errors.ts - Typed error classes (AppError, AuthError, etc.)
   /schema.ts         - Database schema using zodToConvex()
   /auth.ts           - Better Auth instance and createAuth()
   /auth.config.ts    - Convex auth provider configuration
   /convex.config.ts  - Component registration (Better Auth)
-  /http.ts           - Hono HTTP router (REST + auth endpoints)
+  /http.ts           - Hono HTTP router (REST + auth endpoints + error handling)
   /todos.ts          - Example functions with Zod validation + auth guards
   /_generated        - Auto-generated types (do not edit)
 ```
@@ -98,7 +99,7 @@ export const toggle = zMutation({
   args: { id: zid("todos") },
   handler: async (ctx, { id }) => {
     const todo = await ctx.db.get(id);
-    if (!todo) throw new Error("Todo not found");
+    if (!todo) throw NotFoundError("Todo"); // Use typed error
     return await ctx.db.patch(id, { completed: !todo.completed });
   },
 });
@@ -119,24 +120,30 @@ Authentication is integrated via `@convex-dev/better-auth`. The auth tables are 
 
 ### Protecting Functions
 
-Use `ctx.auth.getUserIdentity()` to check authentication:
+Use `ctx.auth.getUserIdentity()` to check authentication. **Always use typed errors** from `schemas/errors.ts`:
 
 ```ts
-// Helper function for auth checks
+import { AuthError, NotFoundError } from "./schemas/errors";
+
+// Helper function for auth checks - throws typed error
 async function requireAuth(ctx: { auth: { getUserIdentity: () => Promise<unknown> } }) {
   const identity = await ctx.auth.getUserIdentity();
   if (!identity) {
-    throw new Error("Authentication required");
+    throw AuthError.required(); // Typed error, not plain Error
   }
   return identity;
 }
 
-// Protected mutation
-export const add = zMutation({
-  args: { text: z.string().min(1) },
-  handler: async (ctx, { text }) => {
-    await requireAuth(ctx); // Throws if not authenticated
-    return await ctx.db.insert("todos", { text, completed: false });
+// Protected mutation with typed errors
+export const toggle = zMutation({
+  args: { id: zid("todos") },
+  handler: async (ctx, { id }) => {
+    await requireAuth(ctx);
+    const todo = await ctx.db.get(id);
+    if (!todo) {
+      throw NotFoundError("Todo"); // Typed not-found error
+    }
+    return await ctx.db.patch(id, { completed: !todo.completed });
   },
 });
 
@@ -265,6 +272,47 @@ For reference, native Convex validators (`v.*`) are still available:
 | union    | `<T>(...members: T) => VUnion<...>`                                          |
 | any      | `() => VAny<any, "required", string>`                                        |
 | optional | `<T>(value: T) => VOptional<T>`                                              |
+
+## Typed Error Handling
+
+Convex functions must throw errors (not return Results) for the framework to handle them properly. Use typed `AppError` classes from `schemas/errors.ts`.
+
+### Why Throw Instead of Return Results?
+
+1. Convex intercepts thrown errors to provide proper client-side error states
+2. The `@convex-dev/react-query` integration relies on thrown errors to populate TanStack Query's `error` state
+3. Convex functions run on Convex's servers and must return JSON-serializable data
+
+### Available Error Types
+
+| Factory                          | Code                       | HTTP Status |
+| -------------------------------- | -------------------------- | ----------- |
+| `AuthError.required()`           | `AUTH_REQUIRED`            | 401         |
+| `AuthError.invalidCredentials()` | `AUTH_INVALID_CREDENTIALS` | 401         |
+| `AuthError.emailInUse()`         | `AUTH_EMAIL_IN_USE`        | 409         |
+| `NotFoundError(entity)`          | `NOT_FOUND`                | 404         |
+| `ValidationError(msg, details)`  | `VALIDATION_ERROR`         | 400         |
+| `ForbiddenError(msg)`            | `FORBIDDEN`                | 403         |
+| `InternalError(msg)`             | `INTERNAL_ERROR`           | 500         |
+
+### Usage in Functions
+
+```ts
+import { AuthError, NotFoundError, ValidationError } from "./schemas/errors";
+
+// Authentication
+if (!identity) throw AuthError.required();
+
+// Not found
+if (!todo) throw NotFoundError("Todo");
+
+// Validation (with details)
+throw ValidationError("Invalid input", { email: "Email is required" });
+```
+
+### HTTP Error Mapping
+
+The `http.ts` file includes error handling middleware that maps `AppError` instances to appropriate HTTP status codes. Unknown errors fall back to 500.
 
 ## System Fields
 

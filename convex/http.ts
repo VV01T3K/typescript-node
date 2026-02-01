@@ -6,8 +6,37 @@ import { ActionCtx } from "./_generated/server";
 import { api } from "./_generated/api";
 import { createTodoSchema } from "./schemas";
 import { createAuth } from "./auth";
+import { AppError } from "./schemas/errors";
 
 const app: HonoWithConvex<ActionCtx> = new Hono();
+
+/**
+ * Error handler middleware.
+ * Maps AppError instances to appropriate HTTP status codes.
+ * Falls back to parsing error messages for known patterns.
+ */
+app.onError((error, c) => {
+  // Handle typed AppError instances
+  if (error instanceof AppError) {
+    return c.json(
+      { error: { code: error.code, message: error.message } },
+      error.httpStatus as 400 | 401 | 403 | 404 | 409 | 500,
+    );
+  }
+
+  // Parse known error patterns from Convex errors
+  const message = error.message || "Internal server error";
+
+  if (message.includes("Authentication required")) {
+    return c.json({ error: { code: "AUTH_REQUIRED", message } }, 401);
+  }
+  if (message.includes("not found")) {
+    return c.json({ error: { code: "NOT_FOUND", message } }, 404);
+  }
+
+  // Default to 500 for unknown errors
+  return c.json({ error: { code: "INTERNAL_ERROR", message } }, 500);
+});
 
 // CORS configuration for Better Auth routes
 app.use(

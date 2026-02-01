@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { authClient } from "../../lib/auth-client";
+import { signUpWithEmail } from "../../lib/auth-client";
 
 export const Route = createFileRoute("/auth/signup")({
   component: SignupPage,
@@ -31,23 +31,18 @@ function SignupPage() {
 
     setLoading(true);
 
-    try {
-      const result = await authClient.signUp.email({
-        email,
-        password,
-        name,
-      });
+    const result = await signUpWithEmail(email, password, name);
 
-      if (result.error) {
-        setError(result.error.message || "Failed to create account");
-      } else {
+    result.match(
+      () => {
         void navigate({ to: "/" });
-      }
-    } catch {
-      setError("An unexpected error occurred");
-    } finally {
-      setLoading(false);
-    }
+      },
+      (authError) => {
+        setError(authError.message);
+      },
+    );
+
+    setLoading(false);
   };
 
   return (

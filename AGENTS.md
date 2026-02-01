@@ -13,6 +13,7 @@ Instructions for AI assistants working with this codebase.
 - **Authentication:** Better Auth via `@convex-dev/better-auth` (email/password)
 - **Data Fetching:** TanStack Query integrated with Convex via `@convex-dev/react-query`
 - **Validation:** Zod 4 (shared schemas across frontend/backend)
+- **Error Handling:** neverthrow (Result types for client-side, typed errors for Convex)
 - **Build Tool:** Vite
 - **Testing:** Vitest + Testing Library
 - **Linting/Formatting:** Oxlint + Oxfmt (not ESLint/Prettier)
@@ -154,19 +155,39 @@ import { useConvexAuth } from "convex/react";
 const { isAuthenticated, isLoading } = useConvexAuth();
 ```
 
-**Sign in/out (must be client-side):**
+**Sign in/out with Result pattern (recommended):**
+
+```typescript
+import { signInWithEmail, signUpWithEmail, signOut } from "@/lib/auth-client";
+
+// Sign in - returns Result<AuthUser, AuthErrorType>
+const result = await signInWithEmail(email, password);
+result.match(
+  (user) => navigate({ to: "/" }),
+  (error) => setError(error.message),
+);
+
+// Sign up - returns Result<AuthUser, AuthErrorType>
+const result = await signUpWithEmail(email, password, name);
+result.match(
+  (user) => navigate({ to: "/" }),
+  (error) => setError(error.message),
+);
+
+// Sign out
+await signOut();
+```
+
+**Direct auth client (legacy pattern):**
 
 ```typescript
 import { authClient } from "@/lib/auth-client";
 
-// Sign in
-await authClient.signIn.email({ email, password });
-
-// Sign up
-await authClient.signUp.email({ email, password, name });
-
-// Sign out
-await authClient.signOut();
+// Requires manual try/catch + result.error handling
+const result = await authClient.signIn.email({ email, password });
+if (result.error) {
+  setError(result.error.message);
+}
 ```
 
 ### Server-Side (Convex Functions)
@@ -202,6 +223,73 @@ export const myMutation = mutation({
 **Local (.env.local):**
 
 - `VITE_SITE_URL` - Same as SITE_URL
+
+## Error Handling (neverthrow)
+
+This project uses `neverthrow` for type-safe error handling. The key principle: **Convex functions throw typed errors** (framework requirement), while **client-side code uses Result types**.
+
+### Error Types
+
+Defined in `convex/schemas/errors.ts`:
+
+| Factory                          | Code                       | HTTP Status |
+| -------------------------------- | -------------------------- | ----------- |
+| `AuthError.required()`           | `AUTH_REQUIRED`            | 401         |
+| `AuthError.invalidCredentials()` | `AUTH_INVALID_CREDENTIALS` | 401         |
+| `AuthError.emailInUse()`         | `AUTH_EMAIL_IN_USE`        | 409         |
+| `NotFoundError(entity)`          | `NOT_FOUND`                | 404         |
+| `ValidationError(msg, details)`  | `VALIDATION_ERROR`         | 400         |
+| `ForbiddenError(msg)`            | `FORBIDDEN`                | 403         |
+
+### Client-Side Auth (Result pattern)
+
+```typescript
+import { signInWithEmail } from "@/lib/auth-client";
+
+const result = await signInWithEmail(email, password);
+result.match(
+  (user) => {
+    /* success: user.id, user.email, user.name */
+  },
+  (error) => {
+    /* error: error.code, error.message */
+  },
+);
+```
+
+### Convex Functions (Throw typed errors)
+
+```typescript
+import { AuthError, NotFoundError } from "./schemas/errors";
+
+// In handlers:
+if (!identity) throw AuthError.required();
+if (!todo) throw NotFoundError("Todo");
+```
+
+### Form Validation (Composable validators)
+
+```typescript
+import { toFormValidator, composeValidators, required, email } from "@/lib/validation"
+
+<form.AppField
+  name="email"
+  validators={{
+    onBlur: toFormValidator(composeValidators(required("Email"), email)),
+  }}
+/>
+```
+
+### Query Error Parsing
+
+```typescript
+import { parseQueryError, isAuthError, getErrorMessage } from "@/lib/error-utils"
+
+const { error } = useQuery(convexQuery(api.todos.list, {}))
+if (isAuthError(error)) {
+  return <LoginPrompt />
+}
+```
 
 ## Extended Guides
 

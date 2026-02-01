@@ -2,15 +2,19 @@ import { zCustomQuery, zCustomMutation, zid } from "convex-helpers/server/zod4";
 import { NoOp } from "convex-helpers/server/customFunctions";
 import { query, mutation } from "./_generated/server";
 import { z } from "zod";
+import { AuthError, NotFoundError } from "./schemas/errors";
 
 const zQuery = zCustomQuery(query, NoOp);
 const zMutation = zCustomMutation(mutation, NoOp);
 
-// Helper to require authentication
+/**
+ * Require authentication for a Convex function.
+ * Throws a typed AuthError if not authenticated.
+ */
 async function requireAuth(ctx: { auth: { getUserIdentity: () => Promise<unknown> } }) {
   const identity = await ctx.auth.getUserIdentity();
   if (!identity) {
-    throw new Error("Authentication required");
+    throw AuthError.required();
   }
   return identity;
 }
@@ -39,7 +43,7 @@ export const toggle = zMutation({
     await requireAuth(ctx);
     const todo = await ctx.db.get(id);
     if (!todo) {
-      throw new Error("Todo not found");
+      throw NotFoundError("Todo");
     }
     return await ctx.db.patch(id, { completed: !todo.completed });
   },

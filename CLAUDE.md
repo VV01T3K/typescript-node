@@ -4,18 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-| Command         | Purpose                                     |
-| --------------- | ------------------------------------------- |
+| Command         | Purpose                                               |
+| --------------- | ----------------------------------------------------- |
 | `bun check`     | **Run before committing** - format + lint + typecheck |
-| `bun dev`       | Start dev server (app + Convex backend)     |
-| `bun test`      | Run tests (Vitest)                          |
-| `bun typecheck` | TypeScript type checking only               |
+| `bun dev`       | Start dev server (app + Convex backend)               |
+| `bun test`      | Run tests (Vitest)                                    |
+| `bun typecheck` | TypeScript type checking only                         |
 
 Always use `bun` (not npm/yarn/pnpm).
 
 ## Architecture
 
 Full-stack TypeScript application:
+
 - **Frontend**: React 19 + TanStack Router (file-based routing in `src/routes/`)
 - **Backend**: Convex (real-time backend-as-a-service) with Hono HTTP endpoints
 - **Auth**: Better Auth via `@convex-dev/better-auth`
@@ -30,16 +31,19 @@ Configured via Oxfmt: **Tabs**, **double quotes**, **no semicolons**, **trailing
 ## Key Patterns
 
 **Queries** - Use TanStack Query with Convex:
+
 ```typescript
-const { data } = useQuery(convexQuery(api.todos.list, {}))
+const { data } = useQuery(convexQuery(api.todos.list, {}));
 ```
 
 **Mutations** - Use Convex mutation hook:
+
 ```typescript
-const addTodo = useConvexMutation(api.todos.add)
+const addTodo = useConvexMutation(api.todos.add);
 ```
 
 **Auth in components**:
+
 ```typescript
 <Authenticated>Protected content</Authenticated>
 <Unauthenticated>Please sign in</Unauthenticated>

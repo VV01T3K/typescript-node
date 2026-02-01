@@ -7,7 +7,7 @@ export function getContext() {
   // Create a new ConvexQueryClient instance for each request context
   // to avoid "already subscribed!" errors in SSR
   const convexQueryClient = new ConvexQueryClient(CONVEX_URL);
-  
+
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
