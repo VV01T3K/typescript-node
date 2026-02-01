@@ -26,6 +26,14 @@ Instructions for AI assistants working with this codebase.
 | `bun lint`      | Run linter only                                     |
 | `bun format`    | Run formatter only                                  |
 
+## Workflow
+
+**After finishing any work:**
+
+1. Ensure proper cleanup of any temporary files or debug code
+2. **Always run `bun check`** - This runs linting, formatting, and type checking
+3. Verify all changes are correct before committing
+
 ## Code Style
 
 Configured via Oxfmt (`.oxfmtrc.json`):
