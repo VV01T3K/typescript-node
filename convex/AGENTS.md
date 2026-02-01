@@ -12,6 +12,7 @@ Reference for designing and working with Convex schemas and backend functions.
 - Validator docs: https://docs.convex.dev/api/modules/values#v
 - Hono + Convex: https://stack.convex.dev/hono-with-convex
 - Zod validation: https://stack.convex.dev/typescript-zod-function-validation
+- Better Auth + Convex: https://labs.convex.dev/better-auth
 
 ## Project Structure
 
@@ -19,8 +20,11 @@ Reference for designing and working with Convex schemas and backend functions.
 /convex
   /schemas/index.ts  - Shared Zod schemas (single source of truth)
   /schema.ts         - Database schema using zodToConvex()
-  /http.ts           - Hono HTTP router for REST endpoints
-  /todos.ts          - Example functions with Zod validation
+  /auth.ts           - Better Auth instance and createAuth()
+  /auth.config.ts    - Convex auth provider configuration
+  /convex.config.ts  - Component registration (Better Auth)
+  /http.ts           - Hono HTTP router (REST + auth endpoints)
+  /todos.ts          - Example functions with Zod validation + auth guards
   /_generated        - Auto-generated types (do not edit)
 ```
 
@@ -100,6 +104,73 @@ export const toggle = zMutation({
 });
 ```
 
+## Authentication (Better Auth)
+
+Authentication is integrated via `@convex-dev/better-auth`. The auth tables are managed by the Better Auth component.
+
+### Key Files
+
+| File               | Purpose                                          |
+| ------------------ | ------------------------------------------------ |
+| `convex.config.ts` | Registers Better Auth component                  |
+| `auth.config.ts`   | Configures Convex to use Better Auth provider    |
+| `auth.ts`          | Creates Better Auth instance with `createAuth()` |
+| `http.ts`          | Mounts auth routes at `/api/auth/*`              |
+
+### Protecting Functions
+
+Use `ctx.auth.getUserIdentity()` to check authentication:
+
+```ts
+// Helper function for auth checks
+async function requireAuth(ctx: { auth: { getUserIdentity: () => Promise<unknown> } }) {
+  const identity = await ctx.auth.getUserIdentity();
+  if (!identity) {
+    throw new Error("Authentication required");
+  }
+  return identity;
+}
+
+// Protected mutation
+export const add = zMutation({
+  args: { text: z.string().min(1) },
+  handler: async (ctx, { text }) => {
+    await requireAuth(ctx); // Throws if not authenticated
+    return await ctx.db.insert("todos", { text, completed: false });
+  },
+});
+
+// Public query (no auth required)
+export const list = zQuery({
+  args: {},
+  handler: async (ctx) => {
+    return await ctx.db.query("todos").order("desc").collect();
+  },
+});
+```
+
+### Identity Object
+
+When authenticated, `ctx.auth.getUserIdentity()` returns:
+
+| Property  | Type     | Description          |
+| --------- | -------- | -------------------- |
+| `subject` | `string` | User ID              |
+| `email`   | `string` | User's email address |
+| `name`    | `string` | User's display name  |
+
+### getCurrentUser Query
+
+A convenience query is exported from `auth.ts`:
+
+```ts
+import { api } from "./_generated/api";
+
+// In frontend
+const user = useQuery(api.auth.getCurrentUser);
+// Returns { id, email, name } or null
+```
+
 ## Hono HTTP Endpoints
 
 HTTP endpoints are defined in `convex/http.ts` using Hono with `convex-helpers`.
@@ -109,13 +180,34 @@ HTTP endpoints are defined in `convex/http.ts` using Hono with `convex-helpers`.
 ```ts
 // convex/http.ts
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import { zValidator } from "@hono/zod-validator";
 import { HonoWithConvex, HttpRouterWithHono } from "convex-helpers/server/hono";
 import { ActionCtx } from "./_generated/server";
 import { api } from "./_generated/api";
 import { createTodoSchema } from "./schemas";
+import { createAuth } from "./auth";
 
 const app: HonoWithConvex<ActionCtx> = new Hono();
+
+// CORS for Better Auth routes (required for client-side auth)
+app.use(
+  "/api/auth/*",
+  cors({
+    origin: process.env.SITE_URL!,
+    allowHeaders: ["Content-Type", "Authorization", "Better-Auth-Cookie"],
+    allowMethods: ["GET", "POST", "OPTIONS"],
+    exposeHeaders: ["Content-Length", "Set-Better-Auth-Cookie"],
+    maxAge: 600,
+    credentials: true,
+  }),
+);
+
+// Better Auth handler
+app.on(["POST", "GET"], "/api/auth/*", async (c) => {
+  const auth = createAuth(c.env);
+  return auth.handler(c.req.raw);
+});
 
 // GET endpoint
 app.get("/api/todos", async (c) => {

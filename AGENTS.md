@@ -10,6 +10,7 @@ Instructions for AI assistants working with this codebase.
 - **Runtime:** Bun (always use `bun` commands, not npm/yarn/pnpm)
 - **Framework:** React 19 + TanStack Router (file-based routing)
 - **Backend:** Convex (backend-as-a-service with real-time sync) + Hono (HTTP endpoints)
+- **Authentication:** Better Auth via `@convex-dev/better-auth` (email/password)
 - **Data Fetching:** TanStack Query integrated with Convex via `@convex-dev/react-query`
 - **Validation:** Zod 4 (shared schemas across frontend/backend)
 - **Build Tool:** Vite
@@ -50,15 +51,21 @@ Configured via Oxfmt (`.oxfmtrc.json`):
 ```
 /src
   /routes          - File-based routing (generates routeTree.gen.ts)
+  /routes/auth     - Authentication pages (login, signup)
   /components      - React components
+  /components/auth - Auth UI components (AuthButtons)
   /integrations    - External service providers (Convex, TanStack Query)
+  /lib             - Utility modules (auth-client)
   /hooks           - Custom React hooks
   /data            - Data utilities and constants
 
 /convex
   /schemas         - Shared Zod schemas (reusable across app)
   /schema.ts       - Database schema (uses Zod via zodToConvex)
-  /http.ts         - Hono HTTP router for REST endpoints
+  /auth.ts         - Better Auth instance and configuration
+  /auth.config.ts  - Convex auth provider config
+  /convex.config.ts - Component registration (Better Auth)
+  /http.ts         - Hono HTTP router (REST + auth endpoints)
   /*.ts            - Backend functions (queries/mutations)
   /_generated      - Auto-generated types (do not edit)
 ```
@@ -113,6 +120,89 @@ await addTodo({ text: "New todo" });
 | `/demo/convex`          | Native Convex hooks (useQuery/useMutation from convex/react) |
 | `/demo/convex-tanstack` | Integrated approach (TanStack Query + Convex)                |
 
+## Authentication (Better Auth)
+
+Authentication is handled via Better Auth integrated with Convex using `@convex-dev/better-auth`.
+
+### Architecture
+
+```
+convex/auth.ts              → Better Auth instance with createAuth()
+convex/auth.config.ts       → Convex auth provider configuration
+convex/http.ts              → Auth routes mounted at /api/auth/*
+src/lib/auth-client.ts      → Client-side auth client
+src/integrations/convex/    → ConvexBetterAuthProvider wraps app
+```
+
+### Client-Side Usage
+
+**Check auth state in components:**
+
+```typescript
+import { Authenticated, Unauthenticated, AuthLoading } from "convex/react";
+
+<AuthLoading>Loading...</AuthLoading>
+<Authenticated>Welcome back!</Authenticated>
+<Unauthenticated>Please sign in</Unauthenticated>
+```
+
+**Use auth hook:**
+
+```typescript
+import { useConvexAuth } from "convex/react";
+
+const { isAuthenticated, isLoading } = useConvexAuth();
+```
+
+**Sign in/out (must be client-side):**
+
+```typescript
+import { authClient } from "@/lib/auth-client";
+
+// Sign in
+await authClient.signIn.email({ email, password });
+
+// Sign up
+await authClient.signUp.email({ email, password, name });
+
+// Sign out
+await authClient.signOut();
+```
+
+### Server-Side (Convex Functions)
+
+**Check authentication in queries/mutations:**
+
+```typescript
+export const myMutation = mutation({
+  handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Authentication required");
+    }
+    // identity.email, identity.subject (user ID), etc.
+  },
+});
+```
+
+### Auth Routes
+
+| Route          | Purpose        |
+| -------------- | -------------- |
+| `/auth/login`  | Sign in page   |
+| `/auth/signup` | Create account |
+
+### Environment Variables
+
+**Convex (set via `npx convex env set`):**
+
+- `BETTER_AUTH_SECRET` - Encryption secret (32+ chars)
+- `SITE_URL` - Frontend URL (e.g., `http://localhost:3000`)
+
+**Local (.env.local):**
+
+- `VITE_SITE_URL` - Same as SITE_URL
+
 ## Extended Guides
 
-- [convex/AGENTS.md](./convex/AGENTS.md) - Convex schema design and validators
+- [convex/AGENTS.md](./convex/AGENTS.md) - Convex schema design, validators, and auth guards
