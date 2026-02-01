@@ -9,10 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "oxlint --type-aware",
+    "lint": "oxlint --type-aware --type-check",
     "format": "oxfmt",
-    "typecheck": "tsgo --noEmit",
-    "check": "bun format && bun lint && bun typecheck"
+    "typecheck": "tsgo --noEmit && oxlint --type-check",
+    "check": "oxfmt && oxlint --type-aware --type-check && tsgo --noEmit"
   },
   "dependencies": {
     "@convex-dev/better-auth": "^0.10.10",

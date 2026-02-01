@@ -26,7 +26,7 @@ Instructions for AI assistants working with this codebase.
 | `bun dev`       | Start dev server (app + Convex backend)             |
 | `bun test`      | Run tests                                           |
 | `bun typecheck` | TypeScript type checking                            |
-| `bun lint`      | Run linter only                                     |
+| `bun lint`      | Run linter                                          |
 | `bun format`    | Run formatter only                                  |
 
 ## Workflow
@@ -158,35 +158,35 @@ const { isAuthenticated, isLoading } = useConvexAuth();
 **Sign in/out with Result pattern (recommended):**
 
 ```typescript
-import { signInWithEmail, signUpWithEmail, signOut } from "@/lib/auth-client";
+import { signInWithEmail, signUpWithEmail, signOut } from "@/lib/auth-client"
 
 // Sign in - returns Result<AuthUser, AuthErrorType>
-const result = await signInWithEmail(email, password);
+const result = await signInWithEmail(email, password)
 result.match(
   (user) => navigate({ to: "/" }),
   (error) => setError(error.message),
-);
+)
 
 // Sign up - returns Result<AuthUser, AuthErrorType>
-const result = await signUpWithEmail(email, password, name);
+const result = await signUpWithEmail(email, password, name)
 result.match(
   (user) => navigate({ to: "/" }),
   (error) => setError(error.message),
-);
+)
 
 // Sign out
-await signOut();
+await signOut()
 ```
 
 **Direct auth client (legacy pattern):**
 
 ```typescript
-import { authClient } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth-client"
 
 // Requires manual try/catch + result.error handling
-const result = await authClient.signIn.email({ email, password });
+const result = await authClient.signIn.email({ email, password })
 if (result.error) {
-  setError(result.error.message);
+  setError(result.error.message)
 }
 ```
 
@@ -232,39 +232,35 @@ This project uses `neverthrow` for type-safe error handling. The key principle: 
 
 Defined in `convex/schemas/errors.ts`:
 
-| Factory                          | Code                       | HTTP Status |
-| -------------------------------- | -------------------------- | ----------- |
-| `AuthError.required()`           | `AUTH_REQUIRED`            | 401         |
-| `AuthError.invalidCredentials()` | `AUTH_INVALID_CREDENTIALS` | 401         |
-| `AuthError.emailInUse()`         | `AUTH_EMAIL_IN_USE`        | 409         |
-| `NotFoundError(entity)`          | `NOT_FOUND`                | 404         |
-| `ValidationError(msg, details)`  | `VALIDATION_ERROR`         | 400         |
-| `ForbiddenError(msg)`            | `FORBIDDEN`                | 403         |
+| Factory                         | Code                       | HTTP Status |
+| ------------------------------- | -------------------------- | ----------- |
+| `AuthError.required()`          | `AUTH_REQUIRED`            | 401         |
+| `AuthError.invalidCredentials()`| `AUTH_INVALID_CREDENTIALS` | 401         |
+| `AuthError.emailInUse()`        | `AUTH_EMAIL_IN_USE`        | 409         |
+| `NotFoundError(entity)`         | `NOT_FOUND`                | 404         |
+| `ValidationError(msg, details)` | `VALIDATION_ERROR`         | 400         |
+| `ForbiddenError(msg)`           | `FORBIDDEN`                | 403         |
 
 ### Client-Side Auth (Result pattern)
 
 ```typescript
-import { signInWithEmail } from "@/lib/auth-client";
+import { signInWithEmail } from "@/lib/auth-client"
 
-const result = await signInWithEmail(email, password);
+const result = await signInWithEmail(email, password)
 result.match(
-  (user) => {
-    /* success: user.id, user.email, user.name */
-  },
-  (error) => {
-    /* error: error.code, error.message */
-  },
-);
+  (user) => { /* success: user.id, user.email, user.name */ },
+  (error) => { /* error: error.code, error.message */ },
+)
 ```
 
 ### Convex Functions (Throw typed errors)
 
 ```typescript
-import { AuthError, NotFoundError } from "./schemas/errors";
+import { AuthError, NotFoundError } from "./schemas/errors"
 
 // In handlers:
-if (!identity) throw AuthError.required();
-if (!todo) throw NotFoundError("Todo");
+if (!identity) throw AuthError.required()
+if (!todo) throw NotFoundError("Todo")
 ```
 
 ### Form Validation (Composable validators)
