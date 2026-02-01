@@ -88,10 +88,13 @@ Convex and TanStack Query are integrated via `@convex-dev/react-query`. This pro
 ### Architecture
 
 ```
-src/integrations/convex-query-client.ts  → Shared ConvexQueryClient instance
-src/integrations/tanstack-query/         → QueryClient configured with Convex defaults
-src/integrations/convex/                 → ConvexProvider using shared instance
+src/integrations/tanstack-query/root-provider.tsx  → Creates per-request ConvexQueryClient + QueryClient
+src/integrations/convex/provider.tsx               → ConvexBetterAuthProvider (receives client via props)
+src/routes/__root.tsx                              → Passes convexQueryClient from router context to providers
+src/router.tsx                                     → Injects context from getContext() into router
 ```
+
+**SSR Safety:** A fresh `ConvexQueryClient` is created per request in `getContext()` to avoid "already subscribed" errors during SSR. This instance flows through router context to ensure both TanStack Query and the auth provider use the same client.
 
 ### Usage Patterns
 
@@ -128,11 +131,12 @@ Authentication is handled via Better Auth integrated with Convex using `@convex-
 ### Architecture
 
 ```
-convex/auth.ts              → Better Auth instance with createAuth()
-convex/auth.config.ts       → Convex auth provider configuration
-convex/http.ts              → Auth routes mounted at /api/auth/*
-src/lib/auth-client.ts      → Client-side auth client
-src/integrations/convex/    → ConvexBetterAuthProvider wraps app
+convex/auth.ts                           → Better Auth instance with createAuth()
+convex/auth.config.ts                    → Convex auth provider configuration
+convex/http.ts                           → Auth routes mounted at /api/auth/*
+src/lib/auth-client.ts                   → Client-side auth client
+src/integrations/convex/provider.tsx     → ConvexBetterAuthProvider (receives convexQueryClient via props)
+src/routes/__root.tsx                    → Passes convexQueryClient from router context
 ```
 
 ### Client-Side Usage

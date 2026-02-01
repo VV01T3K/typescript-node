@@ -21,6 +21,7 @@ export function getContext() {
 
   return {
     queryClient,
+    convexQueryClient,
   };
 }
 
