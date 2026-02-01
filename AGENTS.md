@@ -16,14 +16,14 @@ Instructions for AI assistants working with this codebase.
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
-| `bun check` | **Run before committing** - formats and fixes lints |
-| `bun dev` | Start dev server (app + Convex backend) |
-| `bun test` | Run tests |
-| `bun typecheck` | TypeScript type checking |
-| `bun lint` | Run linter only |
-| `bun format` | Run formatter only |
+| Command         | Purpose                                             |
+| --------------- | --------------------------------------------------- |
+| `bun check`     | **Run before committing** - formats and fixes lints |
+| `bun dev`       | Start dev server (app + Convex backend)             |
+| `bun test`      | Run tests                                           |
+| `bun typecheck` | TypeScript type checking                            |
+| `bun lint`      | Run linter only                                     |
+| `bun format`    | Run formatter only                                  |
 
 ## Code Style
 
