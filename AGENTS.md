@@ -9,7 +9,8 @@ Instructions for AI assistants working with this codebase.
 - **Scaffolded with:** TanStack Create App (file-router mode, add-ons: Convex, TanStack Query, Form, Table, Tailwind)
 - **Runtime:** Bun (always use `bun` commands, not npm/yarn/pnpm)
 - **Framework:** React 19 + TanStack Router (file-based routing)
-- **Backend:** Convex (backend-as-a-service with real-time sync)
+- **Backend:** Convex (backend-as-a-service with real-time sync) + Hono (HTTP endpoints)
+- **Validation:** Zod 4 (shared schemas across frontend/backend)
 - **Build Tool:** Vite
 - **Testing:** Vitest + Testing Library
 - **Linting/Formatting:** Oxlint + Oxfmt (not ESLint/Prettier)
@@ -45,7 +46,9 @@ Configured via Oxfmt (`.oxfmtrc.json`):
   /data            - Data utilities and constants
 
 /convex
-  /schema.ts       - Database schema
+  /schemas         - Shared Zod schemas (reusable across app)
+  /schema.ts       - Database schema (uses Zod via zodToConvex)
+  /http.ts         - Hono HTTP router for REST endpoints
   /*.ts            - Backend functions (queries/mutations)
   /_generated      - Auto-generated types (do not edit)
 ```
