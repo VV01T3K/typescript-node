@@ -45,7 +45,7 @@ export class AppError extends Error {
 	/**
 	 * Map error code to HTTP status code.
 	 */
-	get httpStatus(): number {
+	get httpStatus(): 400 | 401 | 403 | 404 | 409 | 500 {
 		switch (this.code) {
 			case "AUTH_REQUIRED":
 			case "AUTH_INVALID_CREDENTIALS":

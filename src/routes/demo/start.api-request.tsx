@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
-function getNames() {
-	return fetch("/demo/api/names").then((res) => res.json() as Promise<string[]>);
+async function getNames(): Promise<string[]> {
+	const res = await fetch("/demo/api/names");
+	return res.json();
 }
 
 export const Route = createFileRoute("/demo/start/api-request")({

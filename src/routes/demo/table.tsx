@@ -168,10 +168,11 @@ function TableDemo() {
 														}}
 													>
 														{flexRender(header.column.columnDef.header, header.getContext())}
-														{{
-															asc: " 🔼",
-															desc: " 🔽",
-														}[header.column.getIsSorted() as string] ?? null}
+														{header.column.getIsSorted() === "asc"
+															? " 🔼"
+															: header.column.getIsSorted() === "desc"
+																? " 🔽"
+																: null}
 													</div>
 													{header.column.getCanFilter() ? (
 														<div className="mt-2">
@@ -294,13 +295,13 @@ function TableDemo() {
 	);
 }
 
-function Filter({ column }: { column: Column<any, unknown> }) {
+function Filter({ column }: { column: Column<any> }) {
 	const columnFilterValue = column.getFilterValue();
 
 	return (
 		<DebouncedInput
 			type="text"
-			value={(columnFilterValue ?? "") as string}
+			value={typeof columnFilterValue === "string" ? columnFilterValue : ""}
 			onChange={(value) => column.setFilterValue(value)}
 			placeholder={`Search...`}
 			className="w-full rounded-md border border-gray-600 bg-gray-700 px-2 py-1 text-white outline-none focus:border-transparent focus:ring-2 focus:ring-blue-500"

@@ -139,7 +139,7 @@ export const phone = (value: string): Result<string, string> =>
  */
 export const url = (value: string): Result<string, string> => {
 	try {
-		new URL(value);
+		URL.parse(value);
 		return ok(value);
 	} catch {
 		return err("Invalid URL");

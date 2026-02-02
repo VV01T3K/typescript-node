@@ -19,10 +19,7 @@ const app: HonoWithConvex<ActionCtx> = new Hono();
 app.onError((error, c) => {
 	// Handle typed AppError instances
 	if (error instanceof AppError) {
-		return c.json(
-			{ error: { code: error.code, message: error.message } },
-			error.httpStatus as 400 | 401 | 403 | 404 | 409 | 500,
-		);
+		return c.json({ error: { code: error.code, message: error.message } }, error.httpStatus);
 	}
 
 	// Parse known error patterns from Convex errors
