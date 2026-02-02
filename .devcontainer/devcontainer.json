@@ -27,7 +27,8 @@
 				"yzhang.markdown-all-in-one",
 				"CodeRabbit.coderabbit-vscode",
 				"tamasfe.even-better-toml",
-				"Vercel.turbo-vsc"
+				"Vercel.turbo-vsc",
+				"hverlin.mise-vscode"
 			],
 			"settings": {
 				"eslint.enable": false
