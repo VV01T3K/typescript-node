@@ -6,7 +6,7 @@ RUN apt-get update
 
 USER node
 
-RUN curl https://mise.run | sh
+RUN curl https://mise.run/zsh | sh
 ENV PATH="/home/node/.local/bin:${PATH}"
 COPY mise.toml /tmp/mise.toml
 RUN cd /tmp && mise trust && mise install

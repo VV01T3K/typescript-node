@@ -1,9 +1,19 @@
+[settings]
+experimental = true
+
+[settings.npm]
+package_manager = "bun"
+
+[env]
+TURBO_TELEMETRY_DISABLED = "1"
+DO_NOT_TRACK = "1"
+
 [tools]
 bun = "latest"
 node = "latest"
 graphite = "latest"
-"npm:turbo" = "latest"
 github-cli = "latest"
+"npm:turbo" = "latest"
 
 [prepare]
 bun = { auto = true }
