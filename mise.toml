@@ -1,0 +1,13 @@
+[tools]
+bun = "latest"
+node = "latest"
+graphite = "latest"
+"npm:turbo" = "latest"
+github-cli = "latest"
+
+[prepare]
+bun = { auto = true }
+
+[hooks]
+preinstall = "dpkg -s libsecret-1-0 &>/dev/null || sudo apt-get install libsecret-1-0; which coderabbit &>/dev/null || curl -fsSL https://cli.coderabbit.ai/install.sh | sh"
+postinstall = "bun pm pkg set packageManager=bun@$(bun --version)"

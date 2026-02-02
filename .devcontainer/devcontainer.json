@@ -5,13 +5,12 @@
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	// "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm"
 	"build": {
-		"dockerfile": "Dockerfile"
+		"dockerfile": "Dockerfile",
+		"context": ".."
 	},
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
-		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
-		"ghcr.io/devcontainers-extra/features/graphite-cli:1": {},
-		"ghcr.io/devcontainers/features/github-cli:1": {}
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
 	},
 	"customizations": {
 		"vscode": {
@@ -26,14 +25,16 @@
 				"Graphite.gti-vscode",
 				"bierner.markdown-mermaid",
 				"yzhang.markdown-all-in-one",
-				"CodeRabbit.coderabbit-vscode"
+				"CodeRabbit.coderabbit-vscode",
+				"tamasfe.even-better-toml",
+				"Vercel.turbo-vsc"
 			],
 			"settings": {
 				"eslint.enable": false
 			}
 		}
 	},
-	"postCreateCommand": "bun install"
+	"postCreateCommand": "mise install"
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
 	// Use 'postCreateCommand' to run commands after the container is created.

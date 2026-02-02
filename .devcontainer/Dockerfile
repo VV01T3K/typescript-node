@@ -2,11 +2,11 @@ FROM mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm
 
 RUN rm -f /etc/apt/sources.list.d/yarn.list
 
-COPY --from=oven/bun /usr/local/bin/bun /usr/local/bin/bun
-RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
+RUN apt-get update
 
-# COPY --from=caddy:latest /usr/bin/caddy /usr/local/bin/caddy
+USER node
 
-# COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
-
-# COPY --from=ghcr.io/astral-sh/ruff:latest /ruff /usr/local/bin/ruff
+RUN curl https://mise.run | sh
+ENV PATH="/home/node/.local/bin:${PATH}"
+COPY mise.toml /tmp/mise.toml
+RUN cd /tmp && mise trust && mise install
