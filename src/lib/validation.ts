@@ -17,8 +17,8 @@ import { Result, ok, err } from "neverthrow";
 import { z } from "zod";
 
 export type ValidationError = {
-  field: string;
-  message: string;
+	field: string;
+	message: string;
 };
 
 /**
@@ -33,19 +33,19 @@ export type ValidationError = {
  * )
  */
 export function validateWithZod<T>(
-  schema: z.ZodType<T>,
-  data: unknown,
+	schema: z.ZodType<T>,
+	data: unknown,
 ): Result<T, ValidationError[]> {
-  const result = schema.safeParse(data);
-  if (result.success) {
-    return ok(result.data);
-  }
-  // Zod 4 uses .issues instead of .errors
-  const errors = result.error.issues.map((issue) => ({
-    field: issue.path.join("."),
-    message: issue.message,
-  }));
-  return err(errors);
+	const result = schema.safeParse(data);
+	if (result.success) {
+		return ok(result.data);
+	}
+	// Zod 4 uses .issues instead of .errors
+	const errors = result.error.issues.map((issue) => ({
+		field: issue.path.join("."),
+		message: issue.message,
+	}));
+	return err(errors);
 }
 
 /**
@@ -56,17 +56,17 @@ export function validateWithZod<T>(
  * const validateEmail = composeValidators(required("Email"), email, maxLength(255))
  */
 export function composeValidators<T>(
-  ...validators: Array<(value: T) => Result<T, string>>
+	...validators: Array<(value: T) => Result<T, string>>
 ): (value: T) => Result<T, string> {
-  return (value: T) => {
-    for (const validator of validators) {
-      const result = validator(value);
-      if (result.isErr()) {
-        return result;
-      }
-    }
-    return ok(value);
-  };
+	return (value: T) => {
+		for (const validator of validators) {
+			const result = validator(value);
+			if (result.isErr()) {
+				return result;
+			}
+		}
+		return ok(value);
+	};
 }
 
 /**
@@ -76,9 +76,9 @@ export function composeValidators<T>(
  * validators={{ onBlur: toFormValidator(required("Name")) }}
  */
 export const required =
-  (fieldName: string) =>
-  (value: string): Result<string, string> =>
-    value.trim().length > 0 ? ok(value) : err(`${fieldName} is required`);
+	(fieldName: string) =>
+	(value: string): Result<string, string> =>
+		value.trim().length > 0 ? ok(value) : err(`${fieldName} is required`);
 
 /**
  * Require a minimum string length.
@@ -87,9 +87,9 @@ export const required =
  * validators={{ onBlur: toFormValidator(minLength(8)) }}
  */
 export const minLength =
-  (min: number) =>
-  (value: string): Result<string, string> =>
-    value.length >= min ? ok(value) : err(`Must be at least ${min} characters`);
+	(min: number) =>
+	(value: string): Result<string, string> =>
+		value.length >= min ? ok(value) : err(`Must be at least ${min} characters`);
 
 /**
  * Require a maximum string length.
@@ -98,9 +98,9 @@ export const minLength =
  * validators={{ onBlur: toFormValidator(maxLength(255)) }}
  */
 export const maxLength =
-  (max: number) =>
-  (value: string): Result<string, string> =>
-    value.length <= max ? ok(value) : err(`Must be at most ${max} characters`);
+	(max: number) =>
+	(value: string): Result<string, string> =>
+		value.length <= max ? ok(value) : err(`Must be at most ${max} characters`);
 
 /**
  * Validate email format.
@@ -109,7 +109,7 @@ export const maxLength =
  * validators={{ onBlur: toFormValidator(email) }}
  */
 export const email = (value: string): Result<string, string> =>
-  /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value) ? ok(value) : err("Invalid email address");
+	/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value) ? ok(value) : err("Invalid email address");
 
 /**
  * Validate US zip code format (12345 or 12345-6789).
@@ -118,7 +118,7 @@ export const email = (value: string): Result<string, string> =>
  * validators={{ onBlur: toFormValidator(zipCode) }}
  */
 export const zipCode = (value: string): Result<string, string> =>
-  /^\d{5}(-\d{4})?$/.test(value) ? ok(value) : err("Invalid zip code format");
+	/^\d{5}(-\d{4})?$/.test(value) ? ok(value) : err("Invalid zip code format");
 
 /**
  * Validate phone number format.
@@ -127,9 +127,9 @@ export const zipCode = (value: string): Result<string, string> =>
  * validators={{ onBlur: toFormValidator(phone) }}
  */
 export const phone = (value: string): Result<string, string> =>
-  /^[\d\s\-+()]+$/.test(value) && value.replace(/\D/g, "").length >= 10
-    ? ok(value)
-    : err("Invalid phone number");
+	/^[\d\s\-+()]+$/.test(value) && value.replace(/\D/g, "").length >= 10
+		? ok(value)
+		: err("Invalid phone number");
 
 /**
  * Validate URL format.
@@ -138,12 +138,12 @@ export const phone = (value: string): Result<string, string> =>
  * validators={{ onBlur: toFormValidator(url) }}
  */
 export const url = (value: string): Result<string, string> => {
-  try {
-    new URL(value);
-    return ok(value);
-  } catch {
-    return err("Invalid URL");
-  }
+	try {
+		new URL(value);
+		return ok(value);
+	} catch {
+		return err("Invalid URL");
+	}
 };
 
 /**
@@ -154,9 +154,9 @@ export const url = (value: string): Result<string, string> => {
  * validators={{ onBlur: toFormValidator(alphanumeric) }}
  */
 export const pattern =
-  (regex: RegExp, message: string) =>
-  (value: string): Result<string, string> =>
-    regex.test(value) ? ok(value) : err(message);
+	(regex: RegExp, message: string) =>
+	(value: string): Result<string, string> =>
+		regex.test(value) ? ok(value) : err(message);
 
 /**
  * Convert a Result-based validator to a TanStack Form validator.
@@ -170,13 +170,13 @@ export const pattern =
  * }}
  */
 export function toFormValidator<T>(
-  validator: (value: T) => Result<T, string>,
+	validator: (value: T) => Result<T, string>,
 ): (opts: { value: T }) => string | undefined {
-  return ({ value }) => {
-    const result = validator(value);
-    return result.match(
-      () => undefined,
-      (error) => error,
-    );
-  };
+	return ({ value }) => {
+		const result = validator(value);
+		return result.match(
+			() => undefined,
+			(error) => error,
+		);
+	};
 }

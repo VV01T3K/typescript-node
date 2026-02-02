@@ -8,11 +8,11 @@
 import type { ErrorCode } from "../../convex/schemas/errors";
 
 export type ParsedError = {
-  code: ErrorCode | "UNKNOWN";
-  message: string;
-  isAuth: boolean;
-  isNotFound: boolean;
-  isValidation: boolean;
+	code: ErrorCode | "UNKNOWN";
+	message: string;
+	isAuth: boolean;
+	isNotFound: boolean;
+	isValidation: boolean;
 };
 
 /**
@@ -27,59 +27,59 @@ export type ParsedError = {
  * }
  */
 export function parseQueryError(error: Error | null): ParsedError | null {
-  if (!error) return null;
+	if (!error) return null;
 
-  const message = error.message;
+	const message = error.message;
 
-  // Authentication errors
-  if (
-    message.includes("Authentication required") ||
-    message.includes("Invalid credentials") ||
-    message.includes("AUTH_REQUIRED")
-  ) {
-    return {
-      code: "AUTH_REQUIRED",
-      message,
-      isAuth: true,
-      isNotFound: false,
-      isValidation: false,
-    };
-  }
+	// Authentication errors
+	if (
+		message.includes("Authentication required") ||
+		message.includes("Invalid credentials") ||
+		message.includes("AUTH_REQUIRED")
+	) {
+		return {
+			code: "AUTH_REQUIRED",
+			message,
+			isAuth: true,
+			isNotFound: false,
+			isValidation: false,
+		};
+	}
 
-  // Not found errors
-  if (message.includes("not found") || message.includes("NOT_FOUND")) {
-    return {
-      code: "NOT_FOUND",
-      message,
-      isAuth: false,
-      isNotFound: true,
-      isValidation: false,
-    };
-  }
+	// Not found errors
+	if (message.includes("not found") || message.includes("NOT_FOUND")) {
+		return {
+			code: "NOT_FOUND",
+			message,
+			isAuth: false,
+			isNotFound: true,
+			isValidation: false,
+		};
+	}
 
-  // Validation errors
-  if (
-    message.includes("validation") ||
-    message.includes("VALIDATION_ERROR") ||
-    message.includes("is required")
-  ) {
-    return {
-      code: "VALIDATION_ERROR",
-      message,
-      isAuth: false,
-      isNotFound: false,
-      isValidation: true,
-    };
-  }
+	// Validation errors
+	if (
+		message.includes("validation") ||
+		message.includes("VALIDATION_ERROR") ||
+		message.includes("is required")
+	) {
+		return {
+			code: "VALIDATION_ERROR",
+			message,
+			isAuth: false,
+			isNotFound: false,
+			isValidation: true,
+		};
+	}
 
-  // Unknown error type
-  return {
-    code: "UNKNOWN",
-    message,
-    isAuth: false,
-    isNotFound: false,
-    isValidation: false,
-  };
+	// Unknown error type
+	return {
+		code: "UNKNOWN",
+		message,
+		isAuth: false,
+		isNotFound: false,
+		isValidation: false,
+	};
 }
 
 /**
@@ -91,7 +91,7 @@ export function parseQueryError(error: Error | null): ParsedError | null {
  * }
  */
 export function isAuthError(error: Error | null): boolean {
-  return parseQueryError(error)?.isAuth ?? false;
+	return parseQueryError(error)?.isAuth ?? false;
 }
 
 /**
@@ -103,7 +103,7 @@ export function isAuthError(error: Error | null): boolean {
  * }
  */
 export function isNotFoundError(error: Error | null): boolean {
-  return parseQueryError(error)?.isNotFound ?? false;
+	return parseQueryError(error)?.isNotFound ?? false;
 }
 
 /**
@@ -114,23 +114,23 @@ export function isNotFoundError(error: Error | null): boolean {
  * <div className="error">{getErrorMessage(error)}</div>
  */
 export function getErrorMessage(
-  error: Error | null,
-  fallback = "An unexpected error occurred",
+	error: Error | null,
+	fallback = "An unexpected error occurred",
 ): string {
-  if (!error) return fallback;
+	if (!error) return fallback;
 
-  const parsed = parseQueryError(error);
-  if (!parsed) return fallback;
+	const parsed = parseQueryError(error);
+	if (!parsed) return fallback;
 
-  // Return friendly messages for known error types
-  switch (parsed.code) {
-    case "AUTH_REQUIRED":
-      return "Please sign in to continue";
-    case "NOT_FOUND":
-      return "The requested item was not found";
-    case "VALIDATION_ERROR":
-      return parsed.message;
-    default:
-      return parsed.message || fallback;
-  }
+	// Return friendly messages for known error types
+	switch (parsed.code) {
+		case "AUTH_REQUIRED":
+			return "Please sign in to continue";
+		case "NOT_FOUND":
+			return "The requested item was not found";
+		case "VALIDATION_ERROR":
+			return parsed.message;
+		default:
+			return parsed.message || fallback;
+	}
 }

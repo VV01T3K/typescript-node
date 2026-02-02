@@ -167,15 +167,15 @@ import { signInWithEmail, signUpWithEmail, signOut } from "@/lib/auth-client";
 // Sign in - returns Result<AuthUser, AuthErrorType>
 const result = await signInWithEmail(email, password);
 result.match(
-  (user) => navigate({ to: "/" }),
-  (error) => setError(error.message),
+	(user) => navigate({ to: "/" }),
+	(error) => setError(error.message),
 );
 
 // Sign up - returns Result<AuthUser, AuthErrorType>
 const result = await signUpWithEmail(email, password, name);
 result.match(
-  (user) => navigate({ to: "/" }),
-  (error) => setError(error.message),
+	(user) => navigate({ to: "/" }),
+	(error) => setError(error.message),
 );
 
 // Sign out
@@ -190,7 +190,7 @@ import { authClient } from "@/lib/auth-client";
 // Requires manual try/catch + result.error handling
 const result = await authClient.signIn.email({ email, password });
 if (result.error) {
-  setError(result.error.message);
+	setError(result.error.message);
 }
 ```
 
@@ -200,13 +200,13 @@ if (result.error) {
 
 ```typescript
 export const myMutation = mutation({
-  handler: async (ctx) => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (!identity) {
-      throw new Error("Authentication required");
-    }
-    // identity.email, identity.subject (user ID), etc.
-  },
+	handler: async (ctx) => {
+		const identity = await ctx.auth.getUserIdentity();
+		if (!identity) {
+			throw new Error("Authentication required");
+		}
+		// identity.email, identity.subject (user ID), etc.
+	},
 });
 ```
 
@@ -264,12 +264,12 @@ import { signInWithEmail } from "@/lib/auth-client";
 
 const result = await signInWithEmail(email, password);
 result.match(
-  (user) => {
-    /* success: user.id, user.email, user.name */
-  },
-  (error) => {
-    /* error: error.code, error.message */
-  },
+	(user) => {
+		/* success: user.id, user.email, user.name */
+	},
+	(error) => {
+		/* error: error.code, error.message */
+	},
 );
 ```
 

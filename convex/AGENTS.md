@@ -45,8 +45,8 @@ This project uses Zod 4 for schema definitions. Schemas are defined once and reu
 import { z } from "zod";
 
 export const todoSchema = z.object({
-  text: z.string().min(1, "Text is required"),
-  completed: z.boolean(),
+	text: z.string().min(1, "Text is required"),
+	completed: z.boolean(),
 });
 
 export const createTodoSchema = todoSchema.pick({ text: true });
@@ -62,7 +62,7 @@ import { zodToConvex } from "convex-helpers/server/zod4";
 import { todoSchema } from "./schemas";
 
 export default defineSchema({
-  todos: defineTable(zodToConvex(todoSchema)),
+	todos: defineTable(zodToConvex(todoSchema)),
 });
 ```
 
@@ -81,27 +81,27 @@ const zQuery = zCustomQuery(query, NoOp);
 const zMutation = zCustomMutation(mutation, NoOp);
 
 export const list = zQuery({
-  args: {},
-  handler: async (ctx) => {
-    return await ctx.db.query("todos").order("desc").collect();
-  },
+	args: {},
+	handler: async (ctx) => {
+		return await ctx.db.query("todos").order("desc").collect();
+	},
 });
 
 export const add = zMutation({
-  args: { text: z.string().min(1) },
-  handler: async (ctx, { text }) => {
-    return await ctx.db.insert("todos", { text, completed: false });
-  },
+	args: { text: z.string().min(1) },
+	handler: async (ctx, { text }) => {
+		return await ctx.db.insert("todos", { text, completed: false });
+	},
 });
 
 // Use zid() for type-safe document IDs
 export const toggle = zMutation({
-  args: { id: zid("todos") },
-  handler: async (ctx, { id }) => {
-    const todo = await ctx.db.get(id);
-    if (!todo) throw NotFoundError("Todo"); // Use typed error
-    return await ctx.db.patch(id, { completed: !todo.completed });
-  },
+	args: { id: zid("todos") },
+	handler: async (ctx, { id }) => {
+		const todo = await ctx.db.get(id);
+		if (!todo) throw NotFoundError("Todo"); // Use typed error
+		return await ctx.db.patch(id, { completed: !todo.completed });
+	},
 });
 ```
 
@@ -127,32 +127,32 @@ import { AuthError, NotFoundError } from "./schemas/errors";
 
 // Helper function for auth checks - throws typed error
 async function requireAuth(ctx: { auth: { getUserIdentity: () => Promise<unknown> } }) {
-  const identity = await ctx.auth.getUserIdentity();
-  if (!identity) {
-    throw AuthError.required(); // Typed error, not plain Error
-  }
-  return identity;
+	const identity = await ctx.auth.getUserIdentity();
+	if (!identity) {
+		throw AuthError.required(); // Typed error, not plain Error
+	}
+	return identity;
 }
 
 // Protected mutation with typed errors
 export const toggle = zMutation({
-  args: { id: zid("todos") },
-  handler: async (ctx, { id }) => {
-    await requireAuth(ctx);
-    const todo = await ctx.db.get(id);
-    if (!todo) {
-      throw NotFoundError("Todo"); // Typed not-found error
-    }
-    return await ctx.db.patch(id, { completed: !todo.completed });
-  },
+	args: { id: zid("todos") },
+	handler: async (ctx, { id }) => {
+		await requireAuth(ctx);
+		const todo = await ctx.db.get(id);
+		if (!todo) {
+			throw NotFoundError("Todo"); // Typed not-found error
+		}
+		return await ctx.db.patch(id, { completed: !todo.completed });
+	},
 });
 
 // Public query (no auth required)
 export const list = zQuery({
-  args: {},
-  handler: async (ctx) => {
-    return await ctx.db.query("todos").order("desc").collect();
-  },
+	args: {},
+	handler: async (ctx) => {
+		return await ctx.db.query("todos").order("desc").collect();
+	},
 });
 ```
 
@@ -199,34 +199,34 @@ const app: HonoWithConvex<ActionCtx> = new Hono();
 
 // CORS for Better Auth routes (required for client-side auth)
 app.use(
-  "/api/auth/*",
-  cors({
-    origin: process.env.SITE_URL!,
-    allowHeaders: ["Content-Type", "Authorization", "Better-Auth-Cookie"],
-    allowMethods: ["GET", "POST", "OPTIONS"],
-    exposeHeaders: ["Content-Length", "Set-Better-Auth-Cookie"],
-    maxAge: 600,
-    credentials: true,
-  }),
+	"/api/auth/*",
+	cors({
+		origin: process.env.SITE_URL!,
+		allowHeaders: ["Content-Type", "Authorization", "Better-Auth-Cookie"],
+		allowMethods: ["GET", "POST", "OPTIONS"],
+		exposeHeaders: ["Content-Length", "Set-Better-Auth-Cookie"],
+		maxAge: 600,
+		credentials: true,
+	}),
 );
 
 // Better Auth handler
 app.on(["POST", "GET"], "/api/auth/*", async (c) => {
-  const auth = createAuth(c.env);
-  return auth.handler(c.req.raw);
+	const auth = createAuth(c.env);
+	return auth.handler(c.req.raw);
 });
 
 // GET endpoint
 app.get("/api/todos", async (c) => {
-  const todos = await c.env.runQuery(api.todos.list);
-  return c.json(todos);
+	const todos = await c.env.runQuery(api.todos.list);
+	return c.json(todos);
 });
 
 // POST endpoint with Zod validation
 app.post("/api/todos", zValidator("json", createTodoSchema), async (c) => {
-  const { text } = c.req.valid("json");
-  const id = await c.env.runMutation(api.todos.add, { text });
-  return c.json({ id }, 201);
+	const { text } = c.req.valid("json");
+	const id = await c.env.runMutation(api.todos.add, { text });
+	return c.json({ id }, 201);
 });
 
 export default new HttpRouterWithHono(app);

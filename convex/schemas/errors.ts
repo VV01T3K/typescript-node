@@ -9,68 +9,68 @@
 
 // Error codes used throughout the application
 export type ErrorCode =
-  | "AUTH_REQUIRED"
-  | "AUTH_INVALID_CREDENTIALS"
-  | "AUTH_EMAIL_IN_USE"
-  | "NOT_FOUND"
-  | "VALIDATION_ERROR"
-  | "FORBIDDEN"
-  | "INTERNAL_ERROR";
+	| "AUTH_REQUIRED"
+	| "AUTH_INVALID_CREDENTIALS"
+	| "AUTH_EMAIL_IN_USE"
+	| "NOT_FOUND"
+	| "VALIDATION_ERROR"
+	| "FORBIDDEN"
+	| "INTERNAL_ERROR";
 
 /**
  * Application error class with typed error codes.
  * Extends Error for compatibility with Convex's error handling.
  */
 export class AppError extends Error {
-  constructor(
-    public readonly code: ErrorCode,
-    message: string,
-    public readonly details?: Record<string, unknown>,
-  ) {
-    super(message);
-    this.name = "AppError";
-  }
+	constructor(
+		public readonly code: ErrorCode,
+		message: string,
+		public readonly details?: Record<string, unknown>,
+	) {
+		super(message);
+		this.name = "AppError";
+	}
 
-  /**
-   * Convert to JSON for API responses.
-   */
-  toJSON() {
-    return {
-      code: this.code,
-      message: this.message,
-      details: this.details,
-    };
-  }
+	/**
+	 * Convert to JSON for API responses.
+	 */
+	toJSON() {
+		return {
+			code: this.code,
+			message: this.message,
+			details: this.details,
+		};
+	}
 
-  /**
-   * Map error code to HTTP status code.
-   */
-  get httpStatus(): number {
-    switch (this.code) {
-      case "AUTH_REQUIRED":
-      case "AUTH_INVALID_CREDENTIALS":
-        return 401;
-      case "AUTH_EMAIL_IN_USE":
-        return 409;
-      case "NOT_FOUND":
-        return 404;
-      case "VALIDATION_ERROR":
-        return 400;
-      case "FORBIDDEN":
-        return 403;
-      default:
-        return 500;
-    }
-  }
+	/**
+	 * Map error code to HTTP status code.
+	 */
+	get httpStatus(): number {
+		switch (this.code) {
+			case "AUTH_REQUIRED":
+			case "AUTH_INVALID_CREDENTIALS":
+				return 401;
+			case "AUTH_EMAIL_IN_USE":
+				return 409;
+			case "NOT_FOUND":
+				return 404;
+			case "VALIDATION_ERROR":
+				return 400;
+			case "FORBIDDEN":
+				return 403;
+			default:
+				return 500;
+		}
+	}
 }
 
 /**
  * Authentication error factories.
  */
 export const AuthError = {
-  required: () => new AppError("AUTH_REQUIRED", "Authentication required"),
-  invalidCredentials: () => new AppError("AUTH_INVALID_CREDENTIALS", "Invalid email or password"),
-  emailInUse: () => new AppError("AUTH_EMAIL_IN_USE", "Email is already in use"),
+	required: () => new AppError("AUTH_REQUIRED", "Authentication required"),
+	invalidCredentials: () => new AppError("AUTH_INVALID_CREDENTIALS", "Invalid email or password"),
+	emailInUse: () => new AppError("AUTH_EMAIL_IN_USE", "Email is already in use"),
 };
 
 /**
@@ -85,7 +85,7 @@ export const NotFoundError = (entity: string) => new AppError("NOT_FOUND", `${en
  * @param details - Optional field-level error details
  */
 export const ValidationError = (message: string, details?: Record<string, string>) =>
-  new AppError("VALIDATION_ERROR", message, details);
+	new AppError("VALIDATION_ERROR", message, details);
 
 /**
  * Forbidden error factory.
@@ -98,4 +98,4 @@ export const ForbiddenError = (message = "Access denied") => new AppError("FORBI
  * @param message - Optional custom message
  */
 export const InternalError = (message = "An unexpected error occurred") =>
-  new AppError("INTERNAL_ERROR", message);
+	new AppError("INTERNAL_ERROR", message);
