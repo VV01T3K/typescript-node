@@ -26,14 +26,14 @@
         "Graphite.gti-vscode",
         "bierner.markdown-mermaid",
         "yzhang.markdown-all-in-one",
-        "CodeRabbit.coderabbit-vscode",
-        "snyk-security.snyk-vulnerability-scanner"
+        "CodeRabbit.coderabbit-vscode"
       ],
       "settings": {
         "eslint.enable": false
       }
     }
-  }
+  },
+  "postCreateCommand": "bun install"
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [],
   // Use 'postCreateCommand' to run commands after the container is created.
