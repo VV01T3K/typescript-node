@@ -1,9 +1,3 @@
-[settings]
-experimental = true
-
-[settings.npm]
-package_manager = "bun"
-
 [env]
 TURBO_TELEMETRY_DISABLED = "1"
 DO_NOT_TRACK = "1"
@@ -15,9 +9,17 @@ graphite = "latest"
 github-cli = "latest"
 "npm:turbo" = "latest"
 
-[prepare]
-bun = { auto = false, run = "once" }
-
 [hooks]
-preinstall = "dpkg -s libsecret-1-0 &>/dev/null || sudo apt-get install libsecret-1-0; which coderabbit &>/dev/null || curl -fsSL https://cli.coderabbit.ai/install.sh | sh"
-postinstall = "bun pm pkg set packageManager=bun@$(bun --version)"
+postinstall = '''
+bun pm pkg set packageManager=bun@$(bun --version) && test -d node_modules || bun install
+if ! command -v coderabbit >/dev/null 2>&1; then
+  sudo apt-get update && sudo apt-get install -y libsecret-1-0
+  curl -fsSL https://cli.coderabbit.ai/install.sh | sh
+fi
+'''
+
+[settings]
+experimental = true
+
+[settings.npm]
+package_manager = "bun"
