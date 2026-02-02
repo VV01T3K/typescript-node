@@ -1,9 +1,10 @@
 {
-  "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "indentStyle": "tab",
-  "quoteStyle": "double",
-  "semicolons": "never",
-  "trailingCommas": "all",
-  "organizeImports": true,
-  "ignorePatterns": ["node_modules", "dist", ".vinxi", ".output", "**/*.gen.*", "convex/_generated"]
+	"useTabs": true,
+	"insertFinalNewline": true,
+	"experimentalSortImports": {},
+	"experimentalSortPackageJson": true,
+	"experimentalTailwindcss": {
+		"functions": ["clsx", "cn", "cva", "tw"]
+	},
+	"ignorePatterns": ["node_modules", "dist", "**/*.gen.*", "convex/_generated"]
 }

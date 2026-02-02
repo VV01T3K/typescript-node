@@ -1,6 +1,38 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "import"],
-  "rules": {},
-  "ignorePatterns": ["node_modules", "dist", ".vinxi", ".output", "**/*.gen.*", "convex/_generated"]
+	"plugins": [
+		"react",
+		"react-perf",
+		"typescript",
+		"import",
+		"unicorn",
+		"jsx-a11y",
+		"vitest",
+		"promise",
+		"oxc"
+	],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "warn"
+	},
+	"rules": {},
+	"settings": {
+		"react": {
+			"linkComponents": [{ "name": "Link", "attribute": "to" }]
+		},
+		"jsx-a11y": {
+			"polymorphicPropName": "as",
+			"components": {
+				"Link": "a"
+			}
+		},
+		"vitest": {
+			"typecheck": true
+		}
+	},
+	"env": {
+		"builtin": true,
+		"browser": true
+	},
+	"globals": {},
+	"ignorePatterns": ["node_modules", "dist", "**/*.gen.*", "convex/_generated"]
 }
