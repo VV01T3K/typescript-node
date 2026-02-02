@@ -14,25 +14,30 @@
 		"correctness": "error",
 		"suspicious": "warn"
 	},
-	"rules": {},
+	"rules": {
+		// React 17+ JSX transform doesn't require React import
+		"react/react-in-jsx-scope": "off",
+
+		// TanStack Router Link uses "to" prop, not "href" - oxlint doesn't support this yet
+		"jsx-a11y/anchor-is-valid": "off",
+
+		// Warn when click handlers lack keyboard alternatives (accessibility)
+		"jsx-a11y/click-events-have-key-events": "warn",
+
+		// Warn on unsafe type assertions to catch potential runtime errors
+		"@typescript-eslint/no-unsafe-type-assertion": "warn",
+
+		// Warn on using "new" without assignment (side-effect constructors)
+		"eslint/no-new": "warn"
+	},
 	"settings": {
-		"react": {
-			"linkComponents": [{ "name": "Link", "attribute": "to" }]
-		},
 		"jsx-a11y": {
-			"polymorphicPropName": "as",
-			"components": {
-				"Link": "a"
-			}
+			// Support polymorphic components (e.g., <Button as="a">)
+			"polymorphicPropName": "as"
 		},
 		"vitest": {
 			"typecheck": true
 		}
 	},
-	"env": {
-		"builtin": true,
-		"browser": true
-	},
-	"globals": {},
 	"ignorePatterns": ["node_modules", "dist", "**/*.gen.*", "convex/_generated"]
 }
