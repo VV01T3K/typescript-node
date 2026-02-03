@@ -8,4 +8,3 @@ RUN curl https://mise.run/zsh | sh
 ENV PATH="/home/node/.local/bin:${PATH}"
 COPY mise.toml /tmp/mise.toml
 RUN cd /tmp && mise trust && mise install -y
-RUN rm -rf /tmp/mise.toml
