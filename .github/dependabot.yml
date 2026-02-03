@@ -5,6 +5,8 @@
 # https://containers.dev/guide/dependabot
 
 version: 2
+# Enable beta ecosystems to support bun.lock updates
+enable-beta-ecosystems: true
 updates:
   - package-ecosystem: "devcontainers"
     directory: "/"
