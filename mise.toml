@@ -8,6 +8,7 @@ node = "latest"
 graphite = "latest"
 github-cli = "latest"
 "npm:turbo" = "latest"
+"npm:oxlint" = "latest"
 
 [hooks]
 postinstall = '''
