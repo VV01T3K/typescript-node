@@ -4,7 +4,7 @@ import { Id } from "@repo/backend/convex/_generated/dataModel";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Trash2, Plus, Check, Circle, Zap, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export const Route = createFileRoute("/demo/convex-tanstack-ssr-optimistic")({
 	loader: async ({ context }) => {
@@ -20,15 +20,18 @@ function ConvexTanStackSsrOptimisticDemo() {
 	const toggleTodoMutation = useConvexMutation(api.todos.toggle);
 	const removeTodoMutation = useConvexMutation(api.todos.remove);
 
+	// Shared between handleAddTodo and the optimistic update so the temp row
+	// gets the same _id that we put into pendingIds.
+	// oxlint-disable-next-line no-unsafe-type-assertion
+	const pendingAddId = useRef<Id<"todos">>(crypto.randomUUID() as Id<"todos">);
+
 	const addTodo = addTodoMutation.withOptimisticUpdate((localStore, args) => {
 		const { text } = args;
 		const existingTodos = localStore.getQuery(api.todos.list, {});
 		if (existingTodos !== undefined) {
-			const now = Date.now();
 			const newTodo = {
-				// oxlint-disable-next-line no-unsafe-type-assertion
-				_id: crypto.randomUUID() as Id<"todos">,
-				_creationTime: now,
+				_id: pendingAddId.current,
+				_creationTime: Date.now(),
 				text,
 				completed: false,
 			};
@@ -58,18 +61,49 @@ function ConvexTanStackSsrOptimisticDemo() {
 	});
 
 	const [newTodo, setNewTodo] = useState("");
-	const [isAdding, setIsAdding] = useState(false);
+	// Track in-flight mutation IDs so every action gets a syncing badge
+	const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+
+	const markPending = (id: string) => setPendingIds((prev) => new Set(prev).add(id));
+	const clearPending = (id: string) =>
+		setPendingIds((prev) => {
+			const next = new Set(prev);
+			next.delete(id);
+			return next;
+		});
 
 	const handleAddTodo = async () => {
-		if (newTodo.trim() && !isAdding) {
+		if (newTodo.trim() && !pendingIds.has(pendingAddId.current)) {
 			const text = newTodo.trim();
+			const tempId = pendingAddId.current;
 			setNewTodo("");
-			setIsAdding(true);
+			markPending(tempId);
+			// Pre-generate the next ID so concurrent adds each get their own
+			// oxlint-disable-next-line no-unsafe-type-assertion
+			pendingAddId.current = crypto.randomUUID() as Id<"todos">;
 			try {
 				await addTodo({ text });
 			} finally {
-				setIsAdding(false);
+				clearPending(tempId);
 			}
+		}
+	};
+
+	const handleToggleTodo = async (id: Id<"todos">) => {
+		markPending(id);
+		try {
+			await toggleTodo({ id });
+		} finally {
+			clearPending(id);
+		}
+	};
+
+	const handleRemoveTodo = async (id: Id<"todos">) => {
+		markPending(id);
+		try {
+			await removeTodo({ id });
+		} finally {
+			clearPending(id);
 		}
 	};
 
@@ -99,7 +133,7 @@ function ConvexTanStackSsrOptimisticDemo() {
 							<div className="mt-4 flex items-center justify-center space-x-6 text-sm">
 								<span className="font-medium text-blue-700">{completedCount} completed</span>
 								<span className="text-gray-600">{totalCount - completedCount} remaining</span>
-								{isAdding && (
+								{pendingIds.size > 0 && (
 									<span className="flex items-center gap-1 text-amber-600">
 										<Loader2 size={14} className="animate-spin" />
 										Syncing...
@@ -127,7 +161,7 @@ function ConvexTanStackSsrOptimisticDemo() {
 						/>
 						<button
 							onClick={handleAddTodo}
-							disabled={!newTodo.trim() || isAdding}
+							disabled={!newTodo.trim() || pendingIds.has(pendingAddId.current)}
 							className="flex items-center gap-2 rounded-xl bg-linear-to-r from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-blue-600 hover:to-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
 						>
 							<Plus size={20} />
@@ -146,43 +180,58 @@ function ConvexTanStackSsrOptimisticDemo() {
 						</div>
 					) : (
 						<div className="divide-y divide-blue-100">
-							{todos?.map((todo, index) => (
-								<div
-									key={todo._id}
-									className={`flex items-center gap-4 p-4 transition-colors hover:bg-blue-50/50 ${
-										todo.completed ? "opacity-75" : ""
-									}`}
-									style={{
-										animationDelay: `${index * 50}ms`,
-									}}
-								>
-									<button
-										onClick={() => toggleTodo({ id: todo._id })}
-										className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
-											todo.completed
-												? "border-blue-500 bg-blue-500 text-white"
-												: "border-blue-300 text-transparent hover:border-blue-400 hover:text-blue-400"
-										}`}
-									>
-										<Check size={14} />
-									</button>
+							{todos?.map((todo, index) => {
+								const isPending = pendingIds.has(todo._id);
 
-									<span
-										className={`flex-1 text-lg transition-all duration-200 ${
-											todo.completed ? "text-gray-500 line-through" : "text-gray-800"
-										}`}
+								return (
+									<div
+										key={todo._id}
+										className={`flex items-center gap-4 p-4 transition-all hover:bg-blue-50/50 ${
+											todo.completed ? "opacity-75" : ""
+										} ${isPending ? "bg-amber-50/50" : ""}`}
+										style={{
+											animationDelay: `${index * 50}ms`,
+										}}
 									>
-										{todo.text}
-									</span>
+										<button
+											onClick={() => handleToggleTodo(todo._id)}
+											disabled={isPending}
+											className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
+												todo.completed
+													? "border-blue-500 bg-blue-500 text-white"
+													: "border-blue-300 text-transparent hover:border-blue-400 hover:text-blue-400"
+											} ${isPending ? "cursor-wait" : ""}`}
+										>
+											<Check size={14} />
+										</button>
 
-									<button
-										onClick={() => removeTodo({ id: todo._id })}
-										className="shrink-0 rounded-lg p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
-									>
-										<Trash2 size={18} />
-									</button>
-								</div>
-							))}
+										<span
+											className={`flex-1 text-lg transition-all duration-200 ${
+												todo.completed ? "text-gray-500 line-through" : "text-gray-800"
+											}`}
+										>
+											{todo.text}
+										</span>
+
+										{isPending && (
+											<span className="flex items-center gap-1 text-xs text-amber-600">
+												<Loader2 size={12} className="animate-spin" />
+												Syncing...
+											</span>
+										)}
+
+										<button
+											onClick={() => handleRemoveTodo(todo._id)}
+											disabled={isPending}
+											className={`shrink-0 rounded-lg p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600 ${
+												isPending ? "cursor-wait opacity-50" : ""
+											}`}
+										>
+											<Trash2 size={18} />
+										</button>
+									</div>
+								);
+							})}
 						</div>
 					)}
 				</div>
