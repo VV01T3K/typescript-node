@@ -84,7 +84,7 @@ function ConvexTodos() {
 						<button
 							onClick={handleAddTodo}
 							disabled={!newTodo.trim()}
-							className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-green-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-green-600 hover:to-green-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
+							className="bg-linear-to-r` flex items-center gap-2 rounded-xl from-green-500 to-green-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-green-600 hover:to-green-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
 						>
 							<Plus size={20} />
 							Add
@@ -119,7 +119,7 @@ function ConvexTodos() {
 								>
 									<button
 										onClick={() => handleToggleTodo(todo._id)}
-										className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
+										className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
 											todo.completed
 												? "border-green-500 bg-green-500 text-white"
 												: "border-green-300 text-transparent hover:border-green-400 hover:text-green-400"
@@ -138,7 +138,7 @@ function ConvexTodos() {
 
 									<button
 										onClick={() => handleRemoveTodo(todo._id)}
-										className="flex-shrink-0 rounded-lg p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
+										className="shrink-0 rounded-lg p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
 									>
 										<Trash2 size={18} />
 									</button>
