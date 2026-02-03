@@ -15,6 +15,9 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    # Ignore better-auth updates due to compatibility issues with current @convex-dev/better-auth integration
+    ignore:
+      - dependency-name: "better-auth"
     groups:
       dev-dependencies:
         dependency-type: "development"
