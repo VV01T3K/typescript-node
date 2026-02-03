@@ -5,7 +5,7 @@
  * these utilities parse error messages to identify error types.
  */
 
-import type { ErrorCode } from "../../convex/schemas/errors";
+import type { ErrorCode } from "@convex/schemas/errors";
 
 export type ParsedError = {
 	code: ErrorCode | "UNKNOWN";

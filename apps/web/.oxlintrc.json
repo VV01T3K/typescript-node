@@ -39,5 +39,5 @@
 			"typecheck": true
 		}
 	},
-	"ignorePatterns": ["node_modules", "dist", "**/*.gen.*", "convex/_generated"]
+	"ignorePatterns": ["node_modules", "dist", "**/*.gen.*"]
 }
