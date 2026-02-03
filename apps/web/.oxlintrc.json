@@ -1,7 +1,14 @@
 {
 	"extends": ["../../.oxlintrc.json"],
 	"plugins": ["react", "react-perf", "jsx-a11y", "vitest"],
+	"jsPlugins": ["@tanstack/eslint-plugin-query"],
 	"rules": {
+		// TanStack Query recommended rules
+		"@tanstack/query/exhaustive-deps": "error",
+		"@tanstack/query/no-rest-destructuring": "warn",
+		"@tanstack/query/stable-query-client": "error",
+		"@tanstack/query/no-unstable-deps": "warn",
+		"@tanstack/query/infinite-query-property-order": "error",
 		// React 17+ JSX transform doesn't require React import
 		"react/react-in-jsx-scope": "off",
 
