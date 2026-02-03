@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DemoTableRouteImport } from './routes/demo/table'
+import { Route as DemoSharedUiRouteImport } from './routes/demo/shared-ui'
 import { Route as DemoConvexTanstackSsrOptimisticExtendedRouteImport } from './routes/demo/convex-tanstack-ssr-optimistic-extended'
 import { Route as DemoConvexTanstackSsrOptimisticRouteImport } from './routes/demo/convex-tanstack-ssr-optimistic'
 import { Route as DemoConvexTanstackSsrRouteImport } from './routes/demo/convex-tanstack-ssr'
@@ -46,6 +47,11 @@ const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
 const DemoTableRoute = DemoTableRouteImport.update({
   id: '/demo/table',
   path: '/demo/table',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoSharedUiRoute = DemoSharedUiRouteImport.update({
+  id: '/demo/shared-ui',
+  path: '/demo/shared-ui',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoConvexTanstackSsrOptimisticExtendedRoute =
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/demo/convex-tanstack-ssr': typeof DemoConvexTanstackSsrRoute
   '/demo/convex-tanstack-ssr-optimistic': typeof DemoConvexTanstackSsrOptimisticRoute
   '/demo/convex-tanstack-ssr-optimistic-extended': typeof DemoConvexTanstackSsrOptimisticExtendedRoute
+  '/demo/shared-ui': typeof DemoSharedUiRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/names': typeof DemoApiNamesRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/demo/convex-tanstack-ssr': typeof DemoConvexTanstackSsrRoute
   '/demo/convex-tanstack-ssr-optimistic': typeof DemoConvexTanstackSsrOptimisticRoute
   '/demo/convex-tanstack-ssr-optimistic-extended': typeof DemoConvexTanstackSsrOptimisticExtendedRoute
+  '/demo/shared-ui': typeof DemoSharedUiRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/names': typeof DemoApiNamesRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/demo/convex-tanstack-ssr': typeof DemoConvexTanstackSsrRoute
   '/demo/convex-tanstack-ssr-optimistic': typeof DemoConvexTanstackSsrOptimisticRoute
   '/demo/convex-tanstack-ssr-optimistic-extended': typeof DemoConvexTanstackSsrOptimisticExtendedRoute
+  '/demo/shared-ui': typeof DemoSharedUiRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/names': typeof DemoApiNamesRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/demo/convex-tanstack-ssr'
     | '/demo/convex-tanstack-ssr-optimistic'
     | '/demo/convex-tanstack-ssr-optimistic-extended'
+    | '/demo/shared-ui'
     | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/api/names'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/demo/convex-tanstack-ssr'
     | '/demo/convex-tanstack-ssr-optimistic'
     | '/demo/convex-tanstack-ssr-optimistic-extended'
+    | '/demo/shared-ui'
     | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/api/names'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/demo/convex-tanstack-ssr'
     | '/demo/convex-tanstack-ssr-optimistic'
     | '/demo/convex-tanstack-ssr-optimistic-extended'
+    | '/demo/shared-ui'
     | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/api/names'
@@ -318,6 +330,7 @@ export interface RootRouteChildren {
   DemoConvexTanstackSsrRoute: typeof DemoConvexTanstackSsrRoute
   DemoConvexTanstackSsrOptimisticRoute: typeof DemoConvexTanstackSsrOptimisticRoute
   DemoConvexTanstackSsrOptimisticExtendedRoute: typeof DemoConvexTanstackSsrOptimisticExtendedRoute
+  DemoSharedUiRoute: typeof DemoSharedUiRoute
   DemoTableRoute: typeof DemoTableRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   DemoApiNamesRoute: typeof DemoApiNamesRoute
@@ -353,6 +366,13 @@ declare module '@tanstack/react-router' {
       path: '/demo/table'
       fullPath: '/demo/table'
       preLoaderRoute: typeof DemoTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/shared-ui': {
+      id: '/demo/shared-ui'
+      path: '/demo/shared-ui'
+      fullPath: '/demo/shared-ui'
+      preLoaderRoute: typeof DemoSharedUiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/convex-tanstack-ssr-optimistic-extended': {
@@ -511,6 +531,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoConvexTanstackSsrOptimisticRoute: DemoConvexTanstackSsrOptimisticRoute,
   DemoConvexTanstackSsrOptimisticExtendedRoute:
     DemoConvexTanstackSsrOptimisticExtendedRoute,
+  DemoSharedUiRoute: DemoSharedUiRoute,
   DemoTableRoute: DemoTableRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   DemoApiNamesRoute: DemoApiNamesRoute,

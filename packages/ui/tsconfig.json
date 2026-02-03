@@ -1,4 +1,8 @@
 {
-	"extends": "@repo/typescript-config/vite.json",
-	"include": ["src"]
+	"extends": "@repo/typescript-config/base.json",
+	"compilerOptions": {
+		"jsx": "react-jsx"
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx"],
+	"exclude": ["node_modules", "dist"]
 }
