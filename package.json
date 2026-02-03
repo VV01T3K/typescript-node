@@ -12,7 +12,7 @@
 		"lint": "oxlint --type-aware --type-check",
 		"format": "oxfmt",
 		"check": "oxfmt && oxlint --type-aware --type-check --fix && tsgo --noEmit",
-		"review": "coderabbit review"
+		"review": "cr review"
 	},
 	"dependencies": {
 		"@convex-dev/better-auth": "^0.10.10",
