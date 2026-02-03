@@ -1,10 +1,9 @@
 import { convexQuery, useConvexMutation } from "@convex-dev/react-query";
 import { api } from "@repo/backend/convex/_generated/api";
-import { Id } from "@repo/backend/convex/_generated/dataModel";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Trash2, Plus, Check, Circle } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 export const Route = createFileRoute("/demo/convex-tanstack-ssr")({
 	loader: async ({ context }) => {
@@ -22,26 +21,12 @@ function ConvexTanStackSsrDemo() {
 
 	const [newTodo, setNewTodo] = useState("");
 
-	const handleAddTodo = useCallback(async () => {
+	const handleAddTodo = async () => {
 		if (newTodo.trim()) {
 			await addTodo({ text: newTodo.trim() });
 			setNewTodo("");
 		}
-	}, [addTodo, newTodo]);
-
-	const handleToggleTodo = useCallback(
-		async (id: Id<"todos">) => {
-			await toggleTodo({ id });
-		},
-		[toggleTodo],
-	);
-
-	const handleRemoveTodo = useCallback(
-		async (id: Id<"todos">) => {
-			await removeTodo({ id });
-		},
-		[removeTodo],
-	);
+	};
 
 	const completedCount = todos?.filter((todo) => todo.completed).length || 0;
 	const totalCount = todos?.length || 0;
@@ -87,7 +72,7 @@ function ConvexTanStackSsrDemo() {
 						<button
 							onClick={handleAddTodo}
 							disabled={!newTodo.trim()}
-							className="bg-linear-to-r` flex items-center gap-2 rounded-xl from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-blue-600 hover:to-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
+							className="flex items-center gap-2 rounded-xl bg-linear-to-r from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-blue-600 hover:to-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
 						>
 							<Plus size={20} />
 							Add
@@ -116,7 +101,7 @@ function ConvexTanStackSsrDemo() {
 									}}
 								>
 									<button
-										onClick={() => handleToggleTodo(todo._id)}
+										onClick={() => toggleTodo({ id: todo._id })}
 										className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
 											todo.completed
 												? "border-blue-500 bg-blue-500 text-white"
@@ -135,7 +120,7 @@ function ConvexTanStackSsrDemo() {
 									</span>
 
 									<button
-										onClick={() => handleRemoveTodo(todo._id)}
+										onClick={() => removeTodo({ id: todo._id })}
 										className="shrink-0 rounded-lg p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
 									>
 										<Trash2 size={18} />
