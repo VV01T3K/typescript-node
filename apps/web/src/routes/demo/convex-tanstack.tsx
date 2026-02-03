@@ -7,7 +7,6 @@ import { Trash2, Plus, Check, Circle } from "lucide-react";
 import { useCallback, useState } from "react";
 
 export const Route = createFileRoute("/demo/convex-tanstack")({
-	ssr: false,
 	component: ConvexTanStackDemo,
 });
 
@@ -88,7 +87,7 @@ function ConvexTanStackDemo() {
 						<button
 							onClick={handleAddTodo}
 							disabled={!newTodo.trim()}
-							className="bg-linear-to-r` flex items-center gap-2 rounded-xl from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-blue-600 hover:to-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
+							className="flex items-center gap-2 rounded-xl bg-linear-to-r from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-blue-600 hover:to-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
 						>
 							<Plus size={20} />
 							Add

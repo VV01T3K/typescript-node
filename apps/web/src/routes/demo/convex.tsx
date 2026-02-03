@@ -6,11 +6,10 @@ import { Trash2, Plus, Check, Circle } from "lucide-react";
 import { useCallback, useState } from "react";
 
 export const Route = createFileRoute("/demo/convex")({
-	ssr: false,
 	component: ConvexTodos,
 });
 
-function ConvexTodos() {
+export function ConvexTodos() {
 	const todos = useQuery(api.todos.list);
 	const addTodo = useMutation(api.todos.add);
 	const toggleTodo = useMutation(api.todos.toggle);
@@ -83,7 +82,7 @@ function ConvexTodos() {
 						<button
 							onClick={handleAddTodo}
 							disabled={!newTodo.trim()}
-							className="bg-linear-to-r` flex items-center gap-2 rounded-xl from-green-500 to-green-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-green-600 hover:to-green-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
+							className="flex items-center gap-2 rounded-xl bg-linear-to-r from-green-500 to-green-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-green-600 hover:to-green-700 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400"
 						>
 							<Plus size={20} />
 							Add

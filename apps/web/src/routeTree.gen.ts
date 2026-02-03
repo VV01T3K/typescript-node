@@ -12,7 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DemoTableRouteImport } from './routes/demo/table'
+import { Route as DemoConvexTanstackSsrOptimisticExtendedRouteImport } from './routes/demo/convex-tanstack-ssr-optimistic-extended'
+import { Route as DemoConvexTanstackSsrOptimisticRouteImport } from './routes/demo/convex-tanstack-ssr-optimistic'
+import { Route as DemoConvexTanstackSsrRouteImport } from './routes/demo/convex-tanstack-ssr'
+import { Route as DemoConvexTanstackClientRouteImport } from './routes/demo/convex-tanstack-client'
 import { Route as DemoConvexTanstackRouteImport } from './routes/demo/convex-tanstack'
+import { Route as DemoConvexSsrRouteImport } from './routes/demo/convex-ssr'
+import { Route as DemoConvexClientRouteImport } from './routes/demo/convex-client'
 import { Route as DemoConvexRouteImport } from './routes/demo/convex'
 import { Route as AuthSignupRouteImport } from './routes/auth/signup'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
@@ -42,9 +48,42 @@ const DemoTableRoute = DemoTableRouteImport.update({
   path: '/demo/table',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoConvexTanstackSsrOptimisticExtendedRoute =
+  DemoConvexTanstackSsrOptimisticExtendedRouteImport.update({
+    id: '/demo/convex-tanstack-ssr-optimistic-extended',
+    path: '/demo/convex-tanstack-ssr-optimistic-extended',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DemoConvexTanstackSsrOptimisticRoute =
+  DemoConvexTanstackSsrOptimisticRouteImport.update({
+    id: '/demo/convex-tanstack-ssr-optimistic',
+    path: '/demo/convex-tanstack-ssr-optimistic',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DemoConvexTanstackSsrRoute = DemoConvexTanstackSsrRouteImport.update({
+  id: '/demo/convex-tanstack-ssr',
+  path: '/demo/convex-tanstack-ssr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoConvexTanstackClientRoute =
+  DemoConvexTanstackClientRouteImport.update({
+    id: '/demo/convex-tanstack-client',
+    path: '/demo/convex-tanstack-client',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DemoConvexTanstackRoute = DemoConvexTanstackRouteImport.update({
   id: '/demo/convex-tanstack',
   path: '/demo/convex-tanstack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoConvexSsrRoute = DemoConvexSsrRouteImport.update({
+  id: '/demo/convex-ssr',
+  path: '/demo/convex-ssr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoConvexClientRoute = DemoConvexClientRouteImport.update({
+  id: '/demo/convex-client',
+  path: '/demo/convex-client',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoConvexRoute = DemoConvexRouteImport.update({
@@ -118,7 +157,13 @@ export interface FileRoutesByFullPath {
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
   '/demo/convex': typeof DemoConvexRoute
+  '/demo/convex-client': typeof DemoConvexClientRoute
+  '/demo/convex-ssr': typeof DemoConvexSsrRoute
   '/demo/convex-tanstack': typeof DemoConvexTanstackRoute
+  '/demo/convex-tanstack-client': typeof DemoConvexTanstackClientRoute
+  '/demo/convex-tanstack-ssr': typeof DemoConvexTanstackSsrRoute
+  '/demo/convex-tanstack-ssr-optimistic': typeof DemoConvexTanstackSsrOptimisticRoute
+  '/demo/convex-tanstack-ssr-optimistic-extended': typeof DemoConvexTanstackSsrOptimisticExtendedRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/names': typeof DemoApiNamesRoute
@@ -137,7 +182,13 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
   '/demo/convex': typeof DemoConvexRoute
+  '/demo/convex-client': typeof DemoConvexClientRoute
+  '/demo/convex-ssr': typeof DemoConvexSsrRoute
   '/demo/convex-tanstack': typeof DemoConvexTanstackRoute
+  '/demo/convex-tanstack-client': typeof DemoConvexTanstackClientRoute
+  '/demo/convex-tanstack-ssr': typeof DemoConvexTanstackSsrRoute
+  '/demo/convex-tanstack-ssr-optimistic': typeof DemoConvexTanstackSsrOptimisticRoute
+  '/demo/convex-tanstack-ssr-optimistic-extended': typeof DemoConvexTanstackSsrOptimisticExtendedRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/names': typeof DemoApiNamesRoute
@@ -157,7 +208,13 @@ export interface FileRoutesById {
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
   '/demo/convex': typeof DemoConvexRoute
+  '/demo/convex-client': typeof DemoConvexClientRoute
+  '/demo/convex-ssr': typeof DemoConvexSsrRoute
   '/demo/convex-tanstack': typeof DemoConvexTanstackRoute
+  '/demo/convex-tanstack-client': typeof DemoConvexTanstackClientRoute
+  '/demo/convex-tanstack-ssr': typeof DemoConvexTanstackSsrRoute
+  '/demo/convex-tanstack-ssr-optimistic': typeof DemoConvexTanstackSsrOptimisticRoute
+  '/demo/convex-tanstack-ssr-optimistic-extended': typeof DemoConvexTanstackSsrOptimisticExtendedRoute
   '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/names': typeof DemoApiNamesRoute
@@ -178,7 +235,13 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/signup'
     | '/demo/convex'
+    | '/demo/convex-client'
+    | '/demo/convex-ssr'
     | '/demo/convex-tanstack'
+    | '/demo/convex-tanstack-client'
+    | '/demo/convex-tanstack-ssr'
+    | '/demo/convex-tanstack-ssr-optimistic'
+    | '/demo/convex-tanstack-ssr-optimistic-extended'
     | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/api/names'
@@ -197,7 +260,13 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/signup'
     | '/demo/convex'
+    | '/demo/convex-client'
+    | '/demo/convex-ssr'
     | '/demo/convex-tanstack'
+    | '/demo/convex-tanstack-client'
+    | '/demo/convex-tanstack-ssr'
+    | '/demo/convex-tanstack-ssr-optimistic'
+    | '/demo/convex-tanstack-ssr-optimistic-extended'
     | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/api/names'
@@ -216,7 +285,13 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/signup'
     | '/demo/convex'
+    | '/demo/convex-client'
+    | '/demo/convex-ssr'
     | '/demo/convex-tanstack'
+    | '/demo/convex-tanstack-client'
+    | '/demo/convex-tanstack-ssr'
+    | '/demo/convex-tanstack-ssr-optimistic'
+    | '/demo/convex-tanstack-ssr-optimistic-extended'
     | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/api/names'
@@ -236,7 +311,13 @@ export interface RootRouteChildren {
   AuthLoginRoute: typeof AuthLoginRoute
   AuthSignupRoute: typeof AuthSignupRoute
   DemoConvexRoute: typeof DemoConvexRoute
+  DemoConvexClientRoute: typeof DemoConvexClientRoute
+  DemoConvexSsrRoute: typeof DemoConvexSsrRoute
   DemoConvexTanstackRoute: typeof DemoConvexTanstackRoute
+  DemoConvexTanstackClientRoute: typeof DemoConvexTanstackClientRoute
+  DemoConvexTanstackSsrRoute: typeof DemoConvexTanstackSsrRoute
+  DemoConvexTanstackSsrOptimisticRoute: typeof DemoConvexTanstackSsrOptimisticRoute
+  DemoConvexTanstackSsrOptimisticExtendedRoute: typeof DemoConvexTanstackSsrOptimisticExtendedRoute
   DemoTableRoute: typeof DemoTableRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   DemoApiNamesRoute: typeof DemoApiNamesRoute
@@ -274,11 +355,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoTableRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/convex-tanstack-ssr-optimistic-extended': {
+      id: '/demo/convex-tanstack-ssr-optimistic-extended'
+      path: '/demo/convex-tanstack-ssr-optimistic-extended'
+      fullPath: '/demo/convex-tanstack-ssr-optimistic-extended'
+      preLoaderRoute: typeof DemoConvexTanstackSsrOptimisticExtendedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/convex-tanstack-ssr-optimistic': {
+      id: '/demo/convex-tanstack-ssr-optimistic'
+      path: '/demo/convex-tanstack-ssr-optimistic'
+      fullPath: '/demo/convex-tanstack-ssr-optimistic'
+      preLoaderRoute: typeof DemoConvexTanstackSsrOptimisticRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/convex-tanstack-ssr': {
+      id: '/demo/convex-tanstack-ssr'
+      path: '/demo/convex-tanstack-ssr'
+      fullPath: '/demo/convex-tanstack-ssr'
+      preLoaderRoute: typeof DemoConvexTanstackSsrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/convex-tanstack-client': {
+      id: '/demo/convex-tanstack-client'
+      path: '/demo/convex-tanstack-client'
+      fullPath: '/demo/convex-tanstack-client'
+      preLoaderRoute: typeof DemoConvexTanstackClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/convex-tanstack': {
       id: '/demo/convex-tanstack'
       path: '/demo/convex-tanstack'
       fullPath: '/demo/convex-tanstack'
       preLoaderRoute: typeof DemoConvexTanstackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/convex-ssr': {
+      id: '/demo/convex-ssr'
+      path: '/demo/convex-ssr'
+      fullPath: '/demo/convex-ssr'
+      preLoaderRoute: typeof DemoConvexSsrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/convex-client': {
+      id: '/demo/convex-client'
+      path: '/demo/convex-client'
+      fullPath: '/demo/convex-client'
+      preLoaderRoute: typeof DemoConvexClientRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/convex': {
@@ -380,7 +503,14 @@ const rootRouteChildren: RootRouteChildren = {
   AuthLoginRoute: AuthLoginRoute,
   AuthSignupRoute: AuthSignupRoute,
   DemoConvexRoute: DemoConvexRoute,
+  DemoConvexClientRoute: DemoConvexClientRoute,
+  DemoConvexSsrRoute: DemoConvexSsrRoute,
   DemoConvexTanstackRoute: DemoConvexTanstackRoute,
+  DemoConvexTanstackClientRoute: DemoConvexTanstackClientRoute,
+  DemoConvexTanstackSsrRoute: DemoConvexTanstackSsrRoute,
+  DemoConvexTanstackSsrOptimisticRoute: DemoConvexTanstackSsrOptimisticRoute,
+  DemoConvexTanstackSsrOptimisticExtendedRoute:
+    DemoConvexTanstackSsrOptimisticExtendedRoute,
   DemoTableRoute: DemoTableRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   DemoApiNamesRoute: DemoApiNamesRoute,

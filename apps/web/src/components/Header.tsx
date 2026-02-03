@@ -11,6 +11,7 @@ import {
 	StickyNote,
 	Table,
 	X,
+	Zap,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -72,31 +73,160 @@ export default function Header() {
 
 					{/* Demo Links Start */}
 
-					<Link
-						to="/demo/convex"
-						onClick={() => setIsOpen(false)}
-						className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
-						activeProps={{
-							className:
-								"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
-						}}
-					>
-						<Globe size={20} />
-						<span className="font-medium">Convex</span>
-					</Link>
+					{/* Convex Demos */}
+					<div className="flex flex-row justify-between">
+						<Link
+							to="/demo/convex"
+							onClick={() => setIsOpen(false)}
+							className="mb-2 flex flex-1 items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+							activeProps={{
+								className:
+									"flex-1 flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+							}}
+						>
+							<Globe size={20} />
+							<span className="font-medium">Convex</span>
+						</Link>
+						<button
+							className="rounded-lg p-2 transition-colors hover:bg-gray-800"
+							onClick={() =>
+								setGroupedExpanded((prev) => ({
+									...prev,
+									Convex: !prev.Convex,
+								}))
+							}
+						>
+							{groupedExpanded.Convex ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
+						</button>
+					</div>
+					{groupedExpanded.Convex && (
+						<div className="ml-4 flex flex-col">
+							<Link
+								to="/demo/convex"
+								onClick={() => setIsOpen(false)}
+								className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+								activeProps={{
+									className:
+										"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+								}}
+							>
+								<Globe size={20} />
+								<span className="font-medium">SSR (default, with loading state)</span>
+							</Link>
 
-					<Link
-						to="/demo/convex-tanstack"
-						onClick={() => setIsOpen(false)}
-						className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
-						activeProps={{
-							className:
-								"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
-						}}
-					>
-						<Network size={20} />
-						<span className="font-medium">Convex + TanStack Query</span>
-					</Link>
+							<Link
+								to="/demo/convex-client"
+								onClick={() => setIsOpen(false)}
+								className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+								activeProps={{
+									className:
+										"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+								}}
+							>
+								<Globe size={20} />
+								<span className="font-medium">Client-only</span>
+							</Link>
+						</div>
+					)}
+
+					{/* Convex + TanStack Query Demos */}
+					<div className="flex flex-row justify-between">
+						<Link
+							to="/demo/convex-tanstack"
+							onClick={() => setIsOpen(false)}
+							className="mb-2 flex flex-1 items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+							activeProps={{
+								className:
+									"flex-1 flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+							}}
+						>
+							<Network size={20} />
+							<span className="font-medium">Convex + TanStack Query</span>
+						</Link>
+						<button
+							className="rounded-lg p-2 transition-colors hover:bg-gray-800"
+							onClick={() =>
+								setGroupedExpanded((prev) => ({
+									...prev,
+									ConvexTanStack: !prev.ConvexTanStack,
+								}))
+							}
+						>
+							{groupedExpanded.ConvexTanStack ? (
+								<ChevronDown size={20} />
+							) : (
+								<ChevronRight size={20} />
+							)}
+						</button>
+					</div>
+					{groupedExpanded.ConvexTanStack && (
+						<div className="ml-4 flex flex-col">
+							<Link
+								to="/demo/convex-tanstack"
+								onClick={() => setIsOpen(false)}
+								className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+								activeProps={{
+									className:
+										"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+								}}
+							>
+								<Network size={20} />
+								<span className="font-medium">SSR (default)</span>
+							</Link>
+
+							<Link
+								to="/demo/convex-tanstack-ssr"
+								onClick={() => setIsOpen(false)}
+								className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+								activeProps={{
+									className:
+										"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+								}}
+							>
+								<Network size={20} />
+								<span className="font-medium">SSR + Preloading</span>
+							</Link>
+
+							<Link
+								to="/demo/convex-tanstack-client"
+								onClick={() => setIsOpen(false)}
+								className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+								activeProps={{
+									className:
+										"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+								}}
+							>
+								<Network size={20} />
+								<span className="font-medium">Client-only</span>
+							</Link>
+
+							<Link
+								to="/demo/convex-tanstack-ssr-optimistic"
+								onClick={() => setIsOpen(false)}
+								className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+								activeProps={{
+									className:
+										"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+								}}
+							>
+								<Zap size={20} className="text-yellow-400" />
+								<span className="font-medium">SSR + Optimistic Updates</span>
+							</Link>
+
+							<Link
+								to="/demo/convex-tanstack-ssr-optimistic-extended"
+								onClick={() => setIsOpen(false)}
+								className="mb-2 flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-gray-800"
+								activeProps={{
+									className:
+										"flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2",
+								}}
+							>
+								<Zap size={20} className="text-yellow-400" />
+								<span className="font-medium">SSR + Extended Optimistic Updates</span>
+							</Link>
+						</div>
+					)}
 
 					<Link
 						to="/demo/form/simple"
