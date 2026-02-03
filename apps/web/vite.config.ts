@@ -8,6 +8,10 @@ import devtoolsJson from "vite-plugin-devtools-json";
 import viteTsConfigPaths from "vite-tsconfig-paths";
 
 const config = defineConfig({
+	// Load .env files from the backend package where Convex writes them
+	envDir: fileURLToPath(new URL("../../packages/backend", import.meta.url)),
+	// Expose both VITE_ and CONVEX_ prefixed variables to client code
+	envPrefix: ["VITE_", "CONVEX_"],
 	resolve: {
 		alias: {
 			"@": fileURLToPath(new URL("./src", import.meta.url)),

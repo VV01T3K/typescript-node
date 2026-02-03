@@ -46,5 +46,6 @@
 	},
 	"files.associations": {
 		"package.json": "jsonc"
-	}
+	},
+	"tailwind-fold.autoFold": false
 }

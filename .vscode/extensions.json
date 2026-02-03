@@ -1,9 +1,10 @@
 {
 	"recommendations": [
-		"Anthropic.claude-code",
-		"oxc.oxc-vscode",
+		"hverlin.mise-vscode",
 		"TypeScriptTeam.native-preview",
+		"oxc.oxc-vscode",
 		"vitest.explorer",
+		"Anthropic.claude-code",
 		"oven.bun-vscode",
 		"bradlc.vscode-tailwindcss",
 		"stivo.tailwind-fold",
@@ -11,8 +12,6 @@
 		"bierner.markdown-mermaid",
 		"yzhang.markdown-all-in-one",
 		"CodeRabbit.coderabbit-vscode",
-		"tamasfe.even-better-toml",
-		"Vercel.turbo-vsc",
-		"hverlin.mise-vscode"
+		"tamasfe.even-better-toml"
 	]
 }

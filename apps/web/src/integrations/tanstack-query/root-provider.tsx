@@ -1,21 +1,12 @@
 import { ConvexQueryClient } from "@convex-dev/react-query";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-function getConvexUrl(): string {
-	// In SSR, import.meta.env may not have VITE_ vars, so fall back to process.env
-	if (typeof import.meta.env?.VITE_CONVEX_URL === "string") {
-		return import.meta.env.VITE_CONVEX_URL;
-	}
-	if (typeof process !== "undefined" && process.env?.VITE_CONVEX_URL) {
-		return process.env.VITE_CONVEX_URL;
-	}
-	throw new Error("VITE_CONVEX_URL environment variable is not set");
-}
+import { env } from "@/env";
 
 export function getContext() {
 	// Create a new ConvexQueryClient instance for each request context
 	// to avoid "already subscribed!" errors in SSR
-	const convexQueryClient = new ConvexQueryClient(getConvexUrl());
+	const convexQueryClient = new ConvexQueryClient(env.CONVEX_URL);
 
 	const queryClient = new QueryClient({
 		defaultOptions: {

@@ -2,10 +2,10 @@ import { convexClient, crossDomainClient } from "@convex-dev/better-auth/client/
 import { createAuthClient } from "better-auth/react";
 import { Result, ok, err } from "neverthrow";
 
-const CONVEX_SITE_URL = import.meta.env.VITE_CONVEX_SITE_URL;
+import { env } from "@/env";
 
 export const authClient = createAuthClient({
-	baseURL: CONVEX_SITE_URL,
+	baseURL: env.CONVEX_SITE_URL,
 	plugins: [convexClient(), crossDomainClient()],
 });
 
