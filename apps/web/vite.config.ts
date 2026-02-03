@@ -4,6 +4,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "url";
 import { defineConfig } from "vite";
+import devtoolsJson from "vite-plugin-devtools-json";
 import viteTsConfigPaths from "vite-tsconfig-paths";
 
 const config = defineConfig({
@@ -13,6 +14,7 @@ const config = defineConfig({
 		},
 	},
 	plugins: [
+		devtoolsJson(),
 		devtools(),
 		// this is the plugin that enables path aliases
 		viteTsConfigPaths({
