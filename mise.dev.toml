@@ -1,0 +1,14 @@
+# Development environment configuration
+# Loaded when MISE_ENV=development (default for local development)
+
+[tools]
+graphite = "latest"
+github-cli = "latest"
+
+[hooks]
+postinstall = '''
+if ! command -v coderabbit >/dev/null 2>&1; then
+  sudo apt-get update && sudo apt-get install -y libsecret-1-0
+  curl -fsSL https://cli.coderabbit.ai/install.sh | sh
+fi
+'''

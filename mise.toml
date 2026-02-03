@@ -5,18 +5,12 @@ DO_NOT_TRACK = "1"
 [tools]
 bun = "latest"
 node = "latest"
-graphite = "latest"
-github-cli = "latest"
 "npm:turbo" = "latest"
 "npm:oxlint" = "latest"
 
 [hooks]
 postinstall = '''
 bun pm pkg set packageManager=bun@$(bun --version) && test -d node_modules || bun install
-if ! command -v coderabbit >/dev/null 2>&1; then
-  sudo apt-get update && sudo apt-get install -y libsecret-1-0
-  curl -fsSL https://cli.coderabbit.ai/install.sh | sh
-fi
 '''
 
 [settings]

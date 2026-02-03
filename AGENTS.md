@@ -29,6 +29,28 @@ Instructions for AI assistants working with this codebase.
 | `bun lint`      | Run linter                                          |
 | `bun format`    | Run formatter only                                  |
 
+## Environment Configuration (mise)
+
+The project uses mise with environment-specific configurations:
+
+| Environment | File            | Purpose                                    | Usage                  |
+| ----------- | --------------- | ------------------------------------------ | ---------------------- |
+| Development | `mise.dev.toml` | Local dev with all tools (graphite, CLI)   | Default (local dev)    |
+| CI          | `mise.ci.toml`  | Minimal tools for CI/CD (no dev overhead) | Set `MISE_ENV=ci`      |
+| Default     | `mise.toml`     | Core tools shared across environments      | Base configuration     |
+
+**For CI environments** (GitHub Actions, GitLab CI, etc.):
+- Set `MISE_ENV=ci` in your CI workflow
+- This skips installation of development-only tools (graphite, github-cli, coderabbit)
+- Reduces installation time and container size
+
+Example GitHub Actions setup:
+```yaml
+- uses: jdx/mise-action@v2
+  env:
+    MISE_ENV: ci
+```
+
 ## Workflow
 
 **After finishing any work:**

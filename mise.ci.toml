@@ -1,0 +1,7 @@
+# CI environment configuration
+# Loaded when MISE_ENV=ci
+# Installs only essential tools, skips unnecessary overhead
+
+[tools]
+# Only core tools needed for building and testing
+# Excludes: graphite, github-cli, coderabbit
