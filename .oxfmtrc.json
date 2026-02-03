@@ -6,5 +6,12 @@
 	"experimentalTailwindcss": {
 		"functions": ["clsx", "cn", "cva", "tw"]
 	},
-	"ignorePatterns": ["node_modules", "dist", "**/*.gen.*", "convex/_generated"]
+	"ignorePatterns": [
+		"node_modules",
+		"dist",
+		".output",
+		"**/*.gen.*",
+		"**/convex/_generated",
+		".turbo"
+	]
 }

@@ -6,22 +6,40 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 | Command         | Purpose                                               |
 | --------------- | ----------------------------------------------------- |
+| `bun dev`       | Start dev server (app + Convex backend via Turborepo) |
 | `bun check`     | **Run before committing** - format + lint + typecheck |
-| `bun dev`       | Start dev server (app + Convex backend)               |
 | `bun test`      | Run tests (Vitest)                                    |
-| `bun typecheck` | TypeScript type checking only                         |
+| `bun typecheck` | TypeScript type checking via Turborepo                |
+| `bun build`     | Build all packages                                    |
 
 Always use `bun` (not npm/yarn/pnpm).
 
+## Monorepo Structure
+
+This is a Turborepo monorepo with the following structure:
+
+```
+/
+├── apps/
+│   └── web/                    # React app (TanStack Router + Vite)
+├── packages/
+│   ├── backend/                # Convex backend + schemas
+│   ├── ui/                     # Shared React components
+│   └── typescript-config/      # Shared TypeScript configs
+├── turbo.json                  # Turborepo task configuration
+└── package.json                # Workspace root
+```
+
 ## Architecture
 
-Full-stack TypeScript application:
+Full-stack TypeScript monorepo:
 
-- **Frontend**: React 19 + TanStack Router (file-based routing in `src/routes/`)
-- **Backend**: Convex (real-time backend-as-a-service) with Hono HTTP endpoints
+- **Frontend** (`apps/web`): React 19 + TanStack Router (file-based routing)
+- **Backend** (`packages/backend`): Convex (real-time backend-as-a-service) with Hono HTTP endpoints
+- **Shared UI** (`packages/ui`): Shared React components (for shadcn/ui)
 - **Auth**: Better Auth via `@convex-dev/better-auth`
 - **Data**: TanStack Query integrated with Convex via `@convex-dev/react-query`
-- **Validation**: Zod 4 (shared schemas across frontend/backend in `convex/schemas/`)
+- **Validation**: Zod 4 (shared schemas in `packages/backend/convex/schemas/`)
 - **Styling**: Tailwind CSS v4
 
 ## Code Style
@@ -29,6 +47,13 @@ Full-stack TypeScript application:
 Configured via Oxfmt: **Tabs**, **double quotes**, **no semicolons**, **trailing commas**
 
 ## Key Patterns
+
+**Import from backend package:**
+
+```typescript
+import { api } from "@repo/backend/convex/_generated/api";
+import { todoSchema } from "@repo/backend/schemas";
+```
 
 **Queries** - Use TanStack Query with Convex:
 
@@ -51,9 +76,9 @@ const addTodo = useConvexMutation(api.todos.add);
 
 ## Auto-Generated Files (Do Not Edit)
 
-- `src/routeTree.gen.ts` - TanStack Router
-- `convex/_generated/*` - Convex types
+- `apps/web/src/routeTree.gen.ts` - TanStack Router
+- `packages/backend/convex/_generated/*` - Convex types
 
 ## Extended Documentation
 
-See [AGENTS.md](./AGENTS.md) and [convex/AGENTS.md](./convex/AGENTS.md) for detailed patterns, auth guards, and Convex schema design.
+See [AGENTS.md](./AGENTS.md) and [packages/backend/convex/AGENTS.md](./packages/backend/convex/AGENTS.md) for detailed patterns, auth guards, and Convex schema design.

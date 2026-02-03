@@ -1,0 +1,23 @@
+{
+	"extends": ["../../.oxlintrc.json"],
+	"plugins": ["react", "react-perf", "jsx-a11y", "vitest"],
+	"rules": {
+		// React 17+ JSX transform doesn't require React import
+		"react/react-in-jsx-scope": "off",
+
+		// TanStack Router Link uses "to" prop, not "href" - oxlint doesn't support this yet
+		"jsx-a11y/anchor-is-valid": "off",
+
+		// Warn when click handlers lack keyboard alternatives (accessibility)
+		"jsx-a11y/click-events-have-key-events": "warn"
+	},
+	"settings": {
+		"jsx-a11y": {
+			// Support polymorphic components (e.g., <Button as="a">)
+			"polymorphicPropName": "as"
+		},
+		"vitest": {
+			"typecheck": true
+		}
+	}
+}

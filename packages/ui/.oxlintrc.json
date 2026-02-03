@@ -1,0 +1,13 @@
+{
+	"extends": ["../../.oxlintrc.json"],
+	"plugins": ["react", "jsx-a11y"],
+	"rules": {
+		"react/react-in-jsx-scope": "off",
+		"jsx-a11y/anchor-is-valid": "off"
+	},
+	"settings": {
+		"jsx-a11y": {
+			"polymorphicPropName": "as"
+		}
+	}
+}

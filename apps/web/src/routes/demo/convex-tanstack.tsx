@@ -1,11 +1,10 @@
 import { convexQuery, useConvexMutation } from "@convex-dev/react-query";
+import { api } from "@repo/backend/convex/_generated/api";
+import { Id } from "@repo/backend/convex/_generated/dataModel";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Trash2, Plus, Check, Circle } from "lucide-react";
 import { useCallback, useState } from "react";
-
-import { api } from "../../../convex/_generated/api";
-import { Id } from "../../../convex/_generated/dataModel";
 
 export const Route = createFileRoute("/demo/convex-tanstack")({
 	ssr: false,

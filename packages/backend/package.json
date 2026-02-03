@@ -1,0 +1,58 @@
+{
+	"name": "@repo/backend",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"typesVersions": {
+		"*": {
+			"convex/_generated/api": [
+				"./convex/_generated/api.d.ts"
+			],
+			"convex/_generated/dataModel": [
+				"./convex/_generated/dataModel.d.ts"
+			],
+			"convex/_generated/server": [
+				"./convex/_generated/server.d.ts"
+			],
+			"convex/*": [
+				"./convex/*"
+			],
+			"schemas": [
+				"./convex/schemas/index.ts"
+			],
+			"schemas/errors": [
+				"./convex/schemas/errors.ts"
+			]
+		}
+	},
+	"exports": {
+		"./convex/_generated/api": "./convex/_generated/api.js",
+		"./convex/_generated/dataModel": "./convex/_generated/dataModel.d.ts",
+		"./convex/_generated/server": "./convex/_generated/server.js",
+		"./convex/*": "./convex/*",
+		"./schemas": "./convex/schemas/index.ts",
+		"./schemas/errors": "./convex/schemas/errors.ts"
+	},
+	"scripts": {
+		"dev": "bunx convex dev",
+		"deploy": "bunx convex deploy",
+		"format": "oxfmt --check .",
+		"format:fix": "oxfmt .",
+		"lint": "oxlint --type-aware --type-check .",
+		"lint:fix": "oxlint --type-aware --type-check --fix ."
+	},
+	"dependencies": {
+		"@convex-dev/better-auth": "^0.10.10",
+		"@hono/zod-validator": "^0.7.6",
+		"better-auth": "1.4.9",
+		"convex": "^1.31.7",
+		"convex-helpers": "^0.1.111",
+		"hono": "^4.11.7",
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "^25.1.0",
+		"typescript": "^5.9.3"
+	}
+}

@@ -6,7 +6,7 @@ Instructions for AI assistants working with this codebase.
 
 ## Project Overview
 
-- **Scaffolded with:** TanStack Create App (file-router mode, add-ons: Convex, TanStack Query, Form, Table, Tailwind)
+- **Monorepo:** Turborepo with Bun workspaces
 - **Runtime:** Bun (always use `bun` commands, not npm/yarn/pnpm)
 - **Framework:** React 19 + TanStack Router (file-based routing)
 - **Backend:** Convex (backend-as-a-service with real-time sync) + Hono (HTTP endpoints)
@@ -14,20 +14,69 @@ Instructions for AI assistants working with this codebase.
 - **Data Fetching:** TanStack Query integrated with Convex via `@convex-dev/react-query`
 - **Validation:** Zod 4 (shared schemas across frontend/backend)
 - **Error Handling:** neverthrow (Result types for client-side, typed errors for Convex)
-- **Build Tool:** Vite
+- **Build Tool:** Vite + Turborepo
 - **Testing:** Vitest + Testing Library
 - **Linting/Formatting:** Oxlint + Oxfmt (not ESLint/Prettier)
 
+## Monorepo Structure
+
+```
+/
+├── apps/
+│   └── web/                          # React app (TanStack Router + Vite)
+│       ├── src/
+│       │   ├── routes/               # File-based routing
+│       │   ├── components/           # App-specific components
+│       │   ├── integrations/         # Convex & TanStack Query providers
+│       │   └── lib/                  # Utilities (auth-client, error-utils)
+│       ├── .oxlintrc.json            # Frontend lint config (React + a11y)
+│       ├── package.json
+│       ├── tsconfig.json
+│       └── vite.config.ts
+│
+├── packages/
+│   ├── backend/                      # Convex backend
+│   │   ├── convex/
+│   │   │   ├── _generated/           # Auto-generated (do not edit)
+│   │   │   ├── schemas/              # Zod schemas (shared with frontend)
+│   │   │   ├── auth.ts, http.ts, schema.ts, todos.ts
+│   │   │   └── AGENTS.md             # Backend-specific documentation
+│   │   ├── .oxlintrc.json            # Backend lint config (no React)
+│   │   └── package.json
+│   │
+│   ├── ui/                           # Shared React components
+│   │   ├── src/
+│   │   └── package.json
+│   │
+│   └── typescript-config/            # Shared TypeScript configs
+│       ├── base.json
+│       ├── vite.json
+│       └── convex.json
+│
+├── .oxlintrc.json                    # Root lint config (base rules)
+├── .oxfmtrc.json                     # Formatter config
+├── turbo.json                        # Turborepo tasks
+└── package.json                      # Workspace root
+```
+
 ## Commands
 
-| Command         | Purpose                                             |
-| --------------- | --------------------------------------------------- |
-| `bun check`     | **Run before committing** - formats and fixes lints |
-| `bun dev`       | Start dev server (app + Convex backend)             |
-| `bun test`      | Run tests                                           |
-| `bun typecheck` | TypeScript type checking                            |
-| `bun lint`      | Run linter                                          |
-| `bun format`    | Run formatter only                                  |
+| Command         | Purpose                                                |
+| --------------- | ------------------------------------------------------ |
+| `bun dev`       | Start dev server (app + Convex backend via Turborepo)  |
+| `bun check`     | **Run before committing** - formats, lints, typechecks |
+| `bun test`      | Run tests                                              |
+| `bun typecheck` | TypeScript type checking                               |
+| `bun build`     | Build all packages                                     |
+| `bun lint`      | Run linter                                             |
+| `bun format`    | Run formatter only                                     |
+
+**Workspace-specific commands:**
+
+```bash
+turbo run dev --filter=@repo/web      # Run only web app
+turbo run typecheck --filter=@repo/backend  # Typecheck only backend
+```
 
 ## Workflow
 
@@ -47,34 +96,38 @@ Configured via Oxfmt (`.oxfmtrc.json`):
 - **Semicolons:** None
 - **Trailing commas:** All
 
-## Project Structure
+## Package Naming
 
+Internal packages use the `@repo/*` namespace:
+
+| Package                      | Name                      |
+| ---------------------------- | ------------------------- |
+| `apps/web`                   | `@repo/web`               |
+| `packages/backend`           | `@repo/backend`           |
+| `packages/ui`                | `@repo/ui`                |
+| `packages/typescript-config` | `@repo/typescript-config` |
+
+## Import Patterns
+
+**Import from backend package:**
+
+```typescript
+import { api } from "@repo/backend/convex/_generated/api";
+import { Id } from "@repo/backend/convex/_generated/dataModel";
+import { todoSchema } from "@repo/backend/schemas";
+import type { ErrorCode } from "@repo/backend/schemas/errors";
 ```
-/src
-  /routes          - File-based routing (generates routeTree.gen.ts)
-  /routes/auth     - Authentication pages (login, signup)
-  /components      - React components
-  /components/auth - Auth UI components (AuthButtons)
-  /integrations    - External service providers (Convex, TanStack Query)
-  /lib             - Utility modules (auth-client)
-  /hooks           - Custom React hooks
-  /data            - Data utilities and constants
 
-/convex
-  /schemas         - Shared Zod schemas (reusable across app)
-  /schema.ts       - Database schema (uses Zod via zodToConvex)
-  /auth.ts         - Better Auth instance and configuration
-  /auth.config.ts  - Convex auth provider config
-  /convex.config.ts - Component registration (Better Auth)
-  /http.ts         - Hono HTTP router (REST + auth endpoints)
-  /*.ts            - Backend functions (queries/mutations)
-  /_generated      - Auto-generated types (do not edit)
+**Import from UI package (future):**
+
+```typescript
+import { Button } from "@repo/ui/button";
 ```
 
 ## Auto-Generated Files (Do Not Edit)
 
-- `src/routeTree.gen.ts` - Generated by TanStack Router
-- `convex/_generated/*` - Generated by Convex
+- `apps/web/src/routeTree.gen.ts` - Generated by TanStack Router
+- `packages/backend/convex/_generated/*` - Generated by Convex
 
 ## Convex + TanStack Query Integration
 
@@ -88,10 +141,10 @@ Convex and TanStack Query are integrated via `@convex-dev/react-query`. This pro
 ### Architecture
 
 ```
-src/integrations/tanstack-query/root-provider.tsx  → Creates per-request ConvexQueryClient + QueryClient
-src/integrations/convex/provider.tsx               → ConvexBetterAuthProvider (receives client via props)
-src/routes/__root.tsx                              → Passes convexQueryClient from router context to providers
-src/router.tsx                                     → Injects context from getContext() into router
+apps/web/src/integrations/tanstack-query/root-provider.tsx  → Creates per-request ConvexQueryClient + QueryClient
+apps/web/src/integrations/convex/provider.tsx               → ConvexBetterAuthProvider (receives client via props)
+apps/web/src/routes/__root.tsx                              → Passes convexQueryClient from router context to providers
+apps/web/src/router.tsx                                     → Injects context from getContext() into router
 ```
 
 **SSR Safety:** A fresh `ConvexQueryClient` is created per request in `getContext()` to avoid "already subscribed" errors during SSR. This instance flows through router context to ensure both TanStack Query and the auth provider use the same client.
@@ -103,7 +156,7 @@ src/router.tsx                                     → Injects context from getC
 ```typescript
 import { useQuery } from "@tanstack/react-query";
 import { convexQuery } from "@convex-dev/react-query";
-import { api } from "../convex/_generated/api";
+import { api } from "@repo/backend/convex/_generated/api";
 
 const { data, isLoading, error } = useQuery(convexQuery(api.todos.list, {}));
 ```
@@ -131,12 +184,12 @@ Authentication is handled via Better Auth integrated with Convex using `@convex-
 ### Architecture
 
 ```
-convex/auth.ts                           → Better Auth instance with createAuth()
-convex/auth.config.ts                    → Convex auth provider configuration
-convex/http.ts                           → Auth routes mounted at /api/auth/*
-src/lib/auth-client.ts                   → Client-side auth client
-src/integrations/convex/provider.tsx     → ConvexBetterAuthProvider (receives convexQueryClient via props)
-src/routes/__root.tsx                    → Passes convexQueryClient from router context
+packages/backend/convex/auth.ts              → Better Auth instance with createAuth()
+packages/backend/convex/auth.config.ts       → Convex auth provider configuration
+packages/backend/convex/http.ts              → Auth routes mounted at /api/auth/*
+apps/web/src/lib/auth-client.ts              → Client-side auth client
+apps/web/src/integrations/convex/provider.tsx → ConvexBetterAuthProvider (receives convexQueryClient via props)
+apps/web/src/routes/__root.tsx               → Passes convexQueryClient from router context
 ```
 
 ### Client-Side Usage
@@ -144,7 +197,7 @@ src/routes/__root.tsx                    → Passes convexQueryClient from route
 **Check auth state in components:**
 
 ```typescript
-import { Authenticated, Unauthenticated, AuthLoading } from "convex/react";
+import { Authenticated, Unauthenticated, AuthLoading } from "convex/react"
 
 <AuthLoading>Loading...</AuthLoading>
 <Authenticated>Welcome back!</Authenticated>
@@ -182,18 +235,6 @@ result.match(
 await signOut();
 ```
 
-**Direct auth client (legacy pattern):**
-
-```typescript
-import { authClient } from "@/lib/auth-client";
-
-// Requires manual try/catch + result.error handling
-const result = await authClient.signIn.email({ email, password });
-if (result.error) {
-	setError(result.error.message);
-}
-```
-
 ### Server-Side (Convex Functions)
 
 **Check authentication in queries/mutations:**
@@ -228,25 +269,13 @@ export const myMutation = mutation({
 
 - `VITE_SITE_URL` - Same as SITE_URL
 
-### Known Issues
-
-**"Client disconnected" error in Convex dashboard:**
-
-When using Better Auth with Convex, you may see intermittent 500 errors with "Client disconnected" in the Convex dashboard logs during login/signup. This is a **cosmetic issue** - authentication works correctly.
-
-**Cause:** The `crossDomain` plugin (required for cross-origin auth between `localhost` and `.convex.site`) triggers a session refetch after sign-in. This request can race with navigation, causing the browser to abort the fetch before the response arrives. Convex logs this as a 500 error.
-
-**Status:** Known issue tracked at [get-convex/better-auth#156](https://github.com/get-convex/better-auth/issues/156). The `crossDomain` plugin is required for auth to work - removing it eliminates the error but breaks authentication.
-
-**Impact:** None on functionality. The error is logged but auth works correctly.
-
 ## Error Handling (neverthrow)
 
 This project uses `neverthrow` for type-safe error handling. The key principle: **Convex functions throw typed errors** (framework requirement), while **client-side code uses Result types**.
 
 ### Error Types
 
-Defined in `convex/schemas/errors.ts`:
+Defined in `packages/backend/convex/schemas/errors.ts`:
 
 | Factory                          | Code                       | HTTP Status |
 | -------------------------------- | -------------------------- | ----------- |
@@ -309,4 +338,4 @@ if (isAuthError(error)) {
 
 ## Extended Guides
 
-- [convex/AGENTS.md](./convex/AGENTS.md) - Convex schema design, validators, and auth guards
+- [packages/backend/convex/AGENTS.md](./packages/backend/convex/AGENTS.md) - Convex schema design, validators, and auth guards

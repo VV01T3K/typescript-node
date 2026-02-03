@@ -1,5 +1,9 @@
 {
 	"editor.tabSize": 3,
+	"files.exclude": {
+		"**/.turbo/": true,
+		"node_modules/": true
+	},
 	"files.watcherExclude": {
 		"**/routeTree.gen.ts": true
 	},
