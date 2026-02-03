@@ -6,13 +6,13 @@
 		"packages/*"
 	],
 	"scripts": {
-		"dev": "TURBO_UI=false bun run dev:turbo",
-		"dev:turbo": "turbo run dev --parallel",
+		"dev": "turbo run dev --parallel",
+		"dev:ui": "TURBO_UI=true turbo run dev --parallel",
 		"build": "turbo run build",
 		"test": "turbo run test",
-		"check:ci": "TURBO_UI=false turbo run check:ci --output-logs=new-only",
-		"check": "TURBO_UI=false turbo run check --output-logs=new-only",
-		"review": "cr review"
+		"check:ci": "turbo run check:ci --output-logs=new-only",
+		"check": "turbo run check --output-logs=new-only",
+		"wip:review": "cr review not working"
 	},
 	"devDependencies": {
 		"@typescript/native-preview": "^7.0.0-dev.20260131.1",

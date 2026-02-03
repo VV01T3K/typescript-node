@@ -15,10 +15,11 @@
 	"customizations": {
 		"vscode": {
 			"extensions": [
-				"Anthropic.claude-code",
-				"oxc.oxc-vscode",
+				"hverlin.mise-vscode",
 				"TypeScriptTeam.native-preview",
+				"oxc.oxc-vscode",
 				"vitest.explorer",
+				"Anthropic.claude-code",
 				"oven.bun-vscode",
 				"bradlc.vscode-tailwindcss",
 				"stivo.tailwind-fold",
@@ -26,20 +27,21 @@
 				"bierner.markdown-mermaid",
 				"yzhang.markdown-all-in-one",
 				"CodeRabbit.coderabbit-vscode",
-				"tamasfe.even-better-toml",
-				"Vercel.turbo-vsc",
-				"hverlin.mise-vscode"
+				"tamasfe.even-better-toml"
 			],
 			"settings": {
 				"eslint.enable": false
 			}
 		}
 	},
-	"postCreateCommand": "mise trust && mise install && mise prep"
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "yarn install",
+	"remoteUser": "node",
+	"containerEnv": {
+		"VSCODE_AGENT_FOLDER": "/workspaces/.vscode-server"
+	},
+	"remoteEnv": {
+		"VSCODE_AGENT_FOLDER": "/workspaces/.vscode-server"
+	},
+	"postCreateCommand": "mkdir -p /workspaces/.vscode-server && mise trust && mise install && mise prep"
 	// Configure tool-specific properties.
 	// "customizations": {},
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.

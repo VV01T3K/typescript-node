@@ -13,11 +13,11 @@ github-cli = "latest"
 [hooks]
 postinstall = '''
 bun pm pkg set packageManager=bun@$(bun --version) && test -d node_modules || bun install
-if ! command -v coderabbit >/dev/null 2>&1; then
-  sudo apt-get update && sudo apt-get install -y libsecret-1-0
-  curl -fsSL https://cli.coderabbit.ai/install.sh | sh
-fi
 '''
+# if ! command -v coderabbit >/dev/null 2>&1; then
+#   sudo apt-get update && sudo apt-get install -y libsecret-1-0
+#   curl -fsSL https://cli.coderabbit.ai/install.sh | sh
+# fi
 
 [settings]
 experimental = true
