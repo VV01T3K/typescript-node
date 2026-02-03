@@ -1,1 +1,4 @@
 @import "@repo/ui/styles.css";
+
+/* Scan UI package components to ensure all Tailwind classes are included {not sure if needed} */
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
