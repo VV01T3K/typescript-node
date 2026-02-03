@@ -12,10 +12,8 @@
 			"cache": false,
 			"persistent": true
 		},
-		"format": {},
-		"format:fix": {},
-		"lint": {},
-		"lint:fix": {},
+		"check:ci": { "cache": false },
+		"check": {},
 		"test": {
 			"dependsOn": ["^build"]
 		}

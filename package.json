@@ -10,7 +10,8 @@
 		"dev:turbo": "turbo run dev --parallel",
 		"build": "turbo run build",
 		"test": "turbo run test",
-		"check": "TURBO_UI=false sh -c 'if [ \"$CI\" = \"true\" ]; then turbo run format lint; else turbo run format:fix lint:fix; fi'",
+		"check:ci": "TURBO_UI=false turbo run check:ci --output-logs=new-only",
+		"check": "TURBO_UI=false turbo run check --output-logs=new-only",
 		"review": "cr review"
 	},
 	"devDependencies": {

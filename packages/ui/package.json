@@ -8,10 +8,12 @@
 		"./*": "./src/*.tsx"
 	},
 	"scripts": {
-		"format": "oxfmt --check .",
 		"format:fix": "oxfmt .",
+		"lint:fix": "oxlint --type-aware --type-check --fix .",
+		"check": "bun format:fix && bun lint:fix",
+		"format": "oxfmt --check .",
 		"lint": "oxlint --type-aware --type-check .",
-		"lint:fix": "oxlint --type-aware --type-check --fix ."
+		"check:ci": "bun format && bun lint"
 	},
 	"devDependencies": {
 		"@repo/typescript-config": "workspace:*",
