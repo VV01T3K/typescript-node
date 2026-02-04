@@ -9,6 +9,7 @@ graphite = "latest"
 github-cli = "latest"
 "npm:turbo" = "latest"
 "npm:oxlint" = "latest"
+jj = "latest"
 
 [hooks]
 postinstall = '''
