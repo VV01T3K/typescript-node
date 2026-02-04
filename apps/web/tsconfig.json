@@ -2,7 +2,7 @@
 	"extends": "@repo/typescript-config/vite.json",
 	"include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],
 	"compilerOptions": {
-		"types": ["bun-types", "vite/client"],
+		"types": ["@types/bun", "vite/client"],
 		"verbatimModuleSyntax": false,
 		"paths": {
 			"@/*": ["./src/*"]

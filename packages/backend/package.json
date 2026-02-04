@@ -44,17 +44,15 @@
 		"check:ci": "bun format && bun lint"
 	},
 	"dependencies": {
-		"@convex-dev/better-auth": "^0.10.10",
+		"@convex-dev/better-auth": "catalog:",
 		"@hono/zod-validator": "^0.7.6",
-		"better-auth": "1.4.9",
+		"better-auth": "catalog:",
 		"convex": "^1.31.7",
 		"convex-helpers": "^0.1.111",
 		"hono": "^4.11.7",
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {
-		"@repo/typescript-config": "workspace:*",
-		"@types/node": "^25.1.0",
-		"typescript": "^5.9.3"
+		"@repo/typescript-config": "workspace:*"
 	}
 }
