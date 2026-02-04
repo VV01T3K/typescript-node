@@ -1,7 +1,7 @@
 {
 	"$schema": "https://ui.shadcn.com/schema.json",
 	"style": "base-lyra",
-	"rsc": true,
+	"rsc": false,
 	"tsx": true,
 	"tailwind": {
 		"config": "",
@@ -13,11 +13,11 @@
 	"iconLibrary": "lucide",
 	"rtl": false,
 	"aliases": {
-		"components": "src/components",
-		"utils": "src/lib/utils",
-		"ui": "src/components/ui",
-		"lib": "src/lib",
-		"hooks": "src/hooks"
+		"components": "@repo/ui/components",
+		"utils": "@repo/ui/lib/utils",
+		"ui": "@repo/ui/components/ui",
+		"lib": "@repo/ui/lib",
+		"hooks": "@repo/ui/hooks"
 	},
 	"menuColor": "default",
 	"menuAccent": "subtle",
