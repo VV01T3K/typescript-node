@@ -5,6 +5,8 @@
 		"**/.tanstack/": true,
 		"node_modules/": true
 	},
+	"tailwind-fold.autoFold": false,
+	"css.lint.unknownAtRules": "ignore",
 	"files.watcherExclude": {
 		"**/routeTree.gen.ts": true
 	},
@@ -47,6 +49,5 @@
 	},
 	"files.associations": {
 		"package.json": "jsonc"
-	},
-	"tailwind-fold.autoFold": false
+	}
 }
