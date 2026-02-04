@@ -100,5 +100,9 @@ export {
 	InputGroupTextarea,
 } from "./components/ui/input-group";
 
+// Auth Components
+export { LoginFormUI } from "./components/login-form-ui";
+export { SignupFormUI } from "./components/signup-form-ui";
+
 // Placeholder version
 export const UI_VERSION = "0.0.0";
