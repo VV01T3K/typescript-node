@@ -1,18 +1,12 @@
-import type { ConvexQueryClient } from "@convex-dev/react-query";
+import type { ConvexQueryClient } from "@convex-dev/react-query"
 
-import { ConvexBetterAuthProvider } from "@convex-dev/better-auth/react";
-
-import { authClient } from "../../lib/auth-client";
+import { ConvexProvider as BaseConvexProvider } from "convex/react"
 
 interface AppConvexProviderProps {
-	children: React.ReactNode;
-	convexQueryClient: ConvexQueryClient;
+	children: React.ReactNode
+	convexQueryClient: ConvexQueryClient
 }
 
 export default function AppConvexProvider({ children, convexQueryClient }: AppConvexProviderProps) {
-	return (
-		<ConvexBetterAuthProvider client={convexQueryClient.convexClient} authClient={authClient}>
-			{children}
-		</ConvexBetterAuthProvider>
-	);
+	return <BaseConvexProvider client={convexQueryClient.convexClient}>{children}</BaseConvexProvider>
 }

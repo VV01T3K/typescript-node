@@ -16,7 +16,6 @@
 		"check:ci": "bun format && bun lint"
 	},
 	"dependencies": {
-		"@convex-dev/better-auth": "catalog:",
 		"@convex-dev/react-query": "0.1.0",
 		"@faker-js/faker": "^10.2.0",
 		"@repo/backend": "workspace:*",
@@ -34,7 +33,6 @@
 		"@tanstack/react-start": "^1.158.0",
 		"@tanstack/react-table": "^8.21.3",
 		"@tanstack/router-plugin": "^1.158.0",
-		"better-auth": "catalog:",
 		"convex": "^1.31.7",
 		"lucide-react": "^0.563.0",
 		"neverthrow": "^8.2.0",

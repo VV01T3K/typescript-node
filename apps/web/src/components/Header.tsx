@@ -16,8 +16,6 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import { AuthButtons } from "./auth/AuthButtons";
-
 export default function Header() {
 	const [isOpen, setIsOpen] = useState(false);
 	const [groupedExpanded, setGroupedExpanded] = useState<Record<string, boolean>>({});
@@ -39,7 +37,6 @@ export default function Header() {
 						</Link>
 					</h1>
 				</div>
-				<AuthButtons />
 			</header>
 
 			<aside

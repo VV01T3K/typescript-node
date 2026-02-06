@@ -44,9 +44,7 @@
 		"check:ci": "bun format && bun lint"
 	},
 	"dependencies": {
-		"@convex-dev/better-auth": "catalog:",
 		"@hono/zod-validator": "^0.7.6",
-		"better-auth": "catalog:",
 		"convex": "^1.31.7",
 		"convex-helpers": "^0.1.111",
 		"hono": "^4.11.7",

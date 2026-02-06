@@ -37,7 +37,6 @@ Full-stack TypeScript monorepo:
 - **Frontend** (`apps/web`): React 19 + TanStack Router (file-based routing)
 - **Backend** (`packages/backend`): Convex (real-time backend-as-a-service) with Hono HTTP endpoints
 - **Shared UI** (`packages/ui`): Shared React components (for shadcn/ui)
-- **Auth**: Better Auth via `@convex-dev/better-auth`
 - **Data**: TanStack Query integrated with Convex via `@convex-dev/react-query`
 - **Validation**: Zod 4 (shared schemas in `packages/backend/convex/schemas/`)
 - **Styling**: Tailwind CSS v4
@@ -67,13 +66,6 @@ const { data } = useQuery(convexQuery(api.todos.list, {}));
 const addTodo = useConvexMutation(api.todos.add);
 ```
 
-**Auth in components**:
-
-```typescript
-<Authenticated>Protected content</Authenticated>
-<Unauthenticated>Please sign in</Unauthenticated>
-```
-
 ## Auto-Generated Files (Do Not Edit)
 
 - `apps/web/src/routeTree.gen.ts` - TanStack Router
@@ -81,4 +73,4 @@ const addTodo = useConvexMutation(api.todos.add);
 
 ## Extended Documentation
 
-See [AGENTS.md](./AGENTS.md) and [packages/backend/convex/AGENTS.md](./packages/backend/convex/AGENTS.md) for detailed patterns, auth guards, and Convex schema design.
+See [AGENTS.md](./AGENTS.md) and [packages/backend/convex/AGENTS.md](./packages/backend/convex/AGENTS.md) for detailed patterns and Convex schema design.
