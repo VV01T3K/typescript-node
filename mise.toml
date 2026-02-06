@@ -10,6 +10,7 @@ github-cli = "latest"
 "npm:turbo" = "latest"
 "npm:oxlint" = "latest"
 jj = "latest"
+claude = "latest"
 
 [hooks]
 postinstall = '''

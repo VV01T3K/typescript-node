@@ -28,7 +28,8 @@
 				"yzhang.markdown-all-in-one",
 				"CodeRabbit.coderabbit-vscode",
 				"tamasfe.even-better-toml",
-				"jjk.jjk"
+				"jjk.jjk",
+				"openai.chatgpt"
 			],
 			"settings": {
 				"eslint.enable": false
