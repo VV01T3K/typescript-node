@@ -10,7 +10,11 @@
 	},
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
-		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
+		"ghcr.io/w3cj/devcontainer-features/firewall:latest": {
+			"githubIps": true,
+			"claudeCode": true
+		}
 	},
 	"customizations": {
 		"vscode": {
